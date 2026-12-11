@@ -1,0 +1,3 @@
+# CSV exported for Excel and vendored Leaflet retain their upstream CRLF bytes.
+downloads/*.csv whitespace=cr-at-eol
+assets/vendor/*.css whitespace=cr-at-eol

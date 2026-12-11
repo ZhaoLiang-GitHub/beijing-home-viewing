@@ -1,0 +1,18 @@
+{
+  "walking_passed_target_ids": 12630,
+  "first_search_receipt_unique_ids": 12630,
+  "missing_ids": [],
+  "query_structure_errors": [],
+  "missing_or_empty_evidence": [],
+  "query_kind_labels": {
+    "['二手房', '新房']": 11937,
+    "['resale', 'new_project']": 693
+  },
+  "communities_with_supplementary_queries": [
+    "amap:B0FFJIKDIN",
+    "amap:B0LGG5W9AB"
+  ],
+  "closed_communities": 0,
+  "checked_at": "2026-12-11T11:20:30+08:00",
+  "scope_expansion": "用户四站2.5公里恢复47条均已执行二手/新房首次检索，不等于全小区房源核验闭环"
+}
