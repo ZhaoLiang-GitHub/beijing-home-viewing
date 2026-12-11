@@ -12,7 +12,7 @@ def prepare(root,output):
     selected=[]
     for name,sha in manifest['files'].items():
         rel=Path(name);assert not rel.is_absolute()and '..'not in rel.parts,name
-        assert rel.parts[0]in {'assets','downloads'}or name in {'index.html','ranking.html','app.js','styles.css','ranking.js','ranking.css','plan-favorites.js','metro-network.json','community-coverage.json','current-houses.json'},name
+        assert rel.parts[0]in {'assets','downloads'}or name in {'index.html','ranking.html','favorites.html','app.js','styles.css','ranking.js','ranking.css','plan-favorites.js','metro-network.json','community-coverage.json','current-houses.json'},name
         src=root/rel;assert src.is_file()and not src.is_symlink(),name
         assert root in src.resolve().parents,name
         assert hashlib.sha256(src.read_bytes()).hexdigest()==sha,'Unverified snapshot file: '+name
