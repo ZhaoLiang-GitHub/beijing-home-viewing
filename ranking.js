@@ -3,21 +3,23 @@
 window.HousingQuality=(()=>{
  const criteria=[
   {key:'ventilation',label:'南北通透',weight:15},
-  {key:'allBright',label:'全明（含厨卫）',weight:20},
-  {key:'livingSouth',label:'客厅朝南',weight:15},
-  {key:'masterSouth',label:'主卧朝南',weight:15},
-  {key:'secondarySouth',label:'次卧朝南比例',weight:5,bonus:true},
-  {key:'regularShape',label:'方正、无斜墙',weight:15},
-  {key:'efficient',label:'空间好利用',weight:15}
+  {key:'allBright',label:'全明（含厨卫）',weight:15},
+  {key:'livingSouth',label:'客厅朝南',weight:10},
+  {key:'masterSouth',label:'主卧朝南',weight:10},
+  {key:'secondarySouth',label:'次卧朝南比例',weight:10,bonus:true},
+  {key:'regularShape',label:'主体长方形、无斜墙',weight:10},
+  {key:'efficient',label:'空间好利用、少无效角落',weight:15},
+  {key:'frontage',label:'南向面宽大、进深浅',weight:15,graded:true}
  ];
  const weights={quality:.60,price:.20,location:.15,area:.05};
  const round=x=>Math.round(x*100)/100;
  function assess(h){
   const saved=h.layoutQuality||{},checks={};
+  const assetKey=path=>String(path||'').replace(/^.*?(?=assets\/)/,'').split(/[?#]/)[0];
   for(const item of criteria){
-   const check=saved.checks?.[item.key],planMatches=check?.plan&&h.plans.includes(check.plan);
+   const check=saved.checks?.[item.key],planMatches=check?.plan&&h.plans.some(path=>assetKey(path)===assetKey(check.plan));
    const value=check?.value===true?1:check?.value===false?0:check?.value;
-   checks[item.key]=planMatches&&check?.note&&Number.isFinite(value)&&value>=0&&value<=1?{value,note:check.note,plan:check.plan}:{value:null,note:'本套户型图尚未完成这一项核验'};
+   checks[item.key]=planMatches&&check?.note&&Number.isFinite(value)&&value>=0&&value<=1?{value,note:check.note,plan:check.plan,display:check.display}:{value:null,note:'本套户型图尚未完成这一项核验'};
   }
   // Only explicit saved plan-review findings are reused; advert titles are ignored.
   const review=h.review||'';
@@ -25,22 +27,26 @@ window.HousingQuality=(()=>{
   if(/无外窗的小暗间/.test(review))checks.allBright={value:0,note:'已保存核图说明明确记载：一间房无外窗'};
   if(/无独立客厅/.test(review))checks.livingSouth={value:0,note:'已保存核图说明明确记载：无独立客厅'};
   const known=criteria.filter(x=>checks[x.key].value!==null),core=criteria.filter(x=>!x.bonus);
-  const shortcomings=core.filter(x=>checks[x.key].value===0);
-  const status=shortcomings.length?'shortfall':core.every(x=>checks[x.key].value===1)?'verified':'pending';
+  const meets=item=>item.graded?checks[item.key].value!==null&&checks[item.key].value>=.67:checks[item.key].value===1;
+  const shortcomings=core.filter(x=>checks[x.key].value!==null&&!meets(x));
+  const status=shortcomings.length?'shortfall':core.every(meets)?'verified':'pending';
   const minimum=criteria.reduce((n,x)=>n+(checks[x.key].value??0)*x.weight,0);
   const maximum=criteria.reduce((n,x)=>n+(checks[x.key].value??1)*x.weight,0);
-  return{checks,known:known.length,unknown:criteria.length-known.length,status,shortcomings:shortcomings.map(x=>x.label),minimum:round(minimum),maximum:round(maximum),complete:known.length===criteria.length};
+  const structureShortfall=checks.regularShape.value===0||checks.efficient.value===0;
+  return{checks,known:known.length,unknown:criteria.length-known.length,status,structureShortfall,shortcomings:shortcomings.map(x=>x.label),minimum:round(minimum),maximum:round(maximum),complete:known.length===criteria.length};
  }
  function enrich(h){
   const quality=assess(h),baseline=round((h.scores.price*weights.price+h.scores.location*weights.location+h.scores.area*weights.area)/(1-weights.quality));
   const completeScore=quality.complete?round(quality.minimum*weights.quality+baseline*(1-weights.quality)):null;
-  return{...h,quality,baseline,preferenceScore:completeScore};
+  const evidenceScore=round(quality.minimum*weights.quality+baseline*(1-weights.quality));
+  return{...h,quality,baseline,preferenceScore:completeScore,evidenceScore};
  }
  function compare(a,b){
-  const order={verified:0,pending:1,shortfall:2};
-  return order[a.quality.status]-order[b.quality.status]||
-   (a.quality.status==='verified'?(b.preferenceScore??b.quality.minimum)-(a.preferenceScore??a.quality.minimum):0)||
-   b.baseline-a.baseline||a.price-b.price||a.id.localeCompare(b.id);
+  // Fully verified good layouts lead. Awkward geometry cannot win on size or price.
+  // For the rest, only saved positive evidence earns quality points; unknown is not a claim of failure.
+  const tier=h=>h.quality.status==='verified'?0:h.quality.structureShortfall||(h.quality.checks.frontage.value!==null&&h.quality.checks.frontage.value<.5)?3:h.quality.checks.frontage.value>=.67?1:2;
+  return tier(a)-tier(b)||b.evidenceScore-a.evidenceScore||a.quality.shortcomings.length-b.quality.shortcomings.length||
+   b.quality.known-a.quality.known||b.baseline-a.baseline||a.price-b.price||a.id.localeCompare(b.id);
  }
  return Object.freeze({criteria,weights,assess,enrich,compare});
 })();
@@ -55,6 +61,7 @@ const all=DATA.communities.flatMap(c=>c.houses.map(h=>({c,h:HousingQuality.enric
 const beds=h=>/^(2|两居|二居)/.test(h.layout.replace(/\s/g,''))?2:3;
 const labels={price:'总价',location:'位置',area:'建筑面积'};
 all.forEach((x,i)=>x.h.rank=i+1);
+const communityRanks=new Map();for(const{c,h}of all){if(!communityRanks.has(c.id)){communityRanks.set(c.id,communityRanks.size+1);c.rank=communityRanks.get(c.id);c.score=h.preferenceScore;}}
 $('rank-updated').textContent=`清单更新：${DATA.updated} · 价格与核图时间见具体房源`;
 for(const [id,values]of[['rank-district',DATA.communities.map(c=>c.district)],['rank-station',DATA.communities.map(c=>c.station)]]){for(const value of[...new Set(values)].sort((a,b)=>a.localeCompare(b,'zh-CN'))){const o=el('option',value);o.value=value;$(id).append(o);}}
 function filtered(){const quality=$('rank-quality').value,q=$('rank-query').value.trim().toLowerCase(),district=$('rank-district').value,station=$('rank-station').value,budget=$('rank-budget').value,bed=$('rank-bedrooms').value;return all.filter(({c,h})=>(!quality||h.quality.status===quality)&&(!state.planFavoritesOnly||PF.hasHouse(h))&&(!district||c.district===district)&&(!station||c.station===station)&&(!bed||beds(h)===+bed)&&(budget==='all'||(budget==='main'?h.price>=350:h.price<350))&&(!q||[c.name,c.station,c.district,h.id,h.title].some(v=>String(v).toLowerCase().includes(q))));}
@@ -64,16 +71,16 @@ function provenance(h){const p=el('div',undefined,'rank-provenance'),link=el('a'
 function review(h){const d=el('details',undefined,'rank-review');d.append(el('summary','核图说明与房源编号'),el('p',h.review||'户型图已核实，完整说明见原确认清单。'),el('p',`房源编号：${h.id}`));return d;}
 function score(h){
  const q=h.quality,s=el('div',undefined,'rank-score'),head=el('div',undefined,'rank-score-main');
- head.append(el('span',q.complete?'好房分':'好房分待核'),el('strong',q.complete?fmt(h.preferenceScore):`${q.known}/7`));s.append(head);
+ head.append(el('span',q.complete?'居住匹配分':'品质核验进度'),el('strong',q.complete?fmt(h.preferenceScore):`${q.known}/${HousingQuality.criteria.length}`));s.append(head);
  s.append(el('p',q.status==='verified'?'核心条件已核符合':q.status==='shortfall'?'已发现户型短板':'户型条件待核','quality-status '+q.status));
  if(q.shortcomings.length)s.append(el('p',q.shortcomings.join('、'),'quality-shortfalls'));
  const d=el('details',undefined,'quality-checks');d.append(el('summary','逐项核验依据'));
- for(const item of HousingQuality.criteria){const ck=q.checks[item.key],row=el('div',undefined,'quality-check');row.append(el('strong',`${item.label}：${ck.value===null?'待核':ck.value===1?'符合':ck.value===0?'未满足':`${fmt(ck.value*100)}%`}`),el('p',ck.note));d.append(row);}s.append(d);
- s.append(el('small',`预算与通勤参考 ${fmt(h.baseline)}分（含少量面积因素）`));return s;
+ for(const item of HousingQuality.criteria){const ck=q.checks[item.key],row=el('div',undefined,'quality-check');row.append(el('strong',`${item.label}：${ck.value===null?'待核':ck.display|| (ck.value===1?'符合':ck.value===0?'未满足':`${fmt(ck.value*100)}%`)}`),el('p',ck.note));d.append(row);}s.append(d);
+ s.append(el('small',q.complete?'居住品质60% · 价格20% · 位置15% · 面积5%':'暂按已核实的品质依据排序，待核项目不加品质分'));return s;
 }
 function otherRow(c,h){const a=el('article',undefined,'rank-other-row'),body=el('div');body.append(facts(h),el('p',`单价 ${fmt(h.unit)}元/㎡`,'community-note'),provenance(h),review(h));a.append(thumbnail(c,h),body,el('div',h.quality.status==='pending'?'户型待核':h.quality.status==='shortfall'?'已发现短板':h.preferenceScore===null?'核心已核符合':`${fmt(h.preferenceScore)}分`,'other-score'));return a;}
 function card(item,index){const{c,h}=item,a=el('article',undefined,'rank-card'),row=el('div',undefined,'rank-card-main'),n=el('div',String(index+1).padStart(2,'0'),'rank-position'+(index<3?' top':''));n.append(el('small','当前排名'));const info=el('div',undefined,'rank-identity');info.append(el('h3',c.name),el('p',`${c.district} · ${c.station}站`,'rank-location'),facts(h),el('p',`入口步行 ${fmt(c.walk)}米 · 至西二旗参考 ${fmt(h.commuteMinutes)}分钟`,'rank-transport'),el('p',`单价 ${fmt(h.unit)}元/㎡`,'community-note'),provenance(h));if(state.mode==='communities')info.append(el('p',`小区全榜第${c.rank}名 · 本次筛选${item.houses.length}套 · 已核符合${c.confirmedCount}套`,'community-note'));info.append(review(h));row.append(n,thumbnail(c,h),info,score(h));a.append(row);if(item.houses&&item.houses.length>1){const others=el('details',undefined,'rank-others');others.append(el('summary',`查看本小区其余${item.houses.length-1}套符合筛选的房源`));item.houses.slice(1).forEach(x=>others.append(otherRow(c,x)));a.append(others);}return a;}
-function render(){PF.updateFilter($('plan-favorites'),DATA,state.planFavoritesOnly);const selected=filtered();let rows=selected;if(state.mode==='communities'){const map=new Map();for(const{c,h}of selected){if(!map.has(c.id))map.set(c.id,{c,h,houses:[]});map.get(c.id).houses.push(h);}rows=[...map.values()];}const pages=Math.ceil(rows.length/PAGE);state.page=Math.max(0,Math.min(state.page,pages-1));$('rank-count').textContent=`${new Set(selected.map(x=>x.c.id)).size}个小区 · ${selected.length}套房源 · 好户型优先，待核项目单独标示`;$('ranking-list').replaceChildren(...rows.slice(state.page*PAGE,(state.page+1)*PAGE).map((item,i)=>card(item,state.page*PAGE+i)));$('rank-empty').hidden=rows.length>0;$('rank-page-info').textContent=pages?`第${state.page+1} / ${pages}页`:'';$('rank-previous').disabled=state.page===0;$('rank-next').disabled=state.page+1>=pages;}
+function render(){PF.updateFilter($('plan-favorites'),DATA,state.planFavoritesOnly);const selected=filtered();let rows=selected;if(state.mode==='communities'){const map=new Map();for(const{c,h}of selected){if(!map.has(c.id))map.set(c.id,{c,h,houses:[]});map.get(c.id).houses.push(h);}rows=[...map.values()];}const pages=Math.ceil(rows.length/PAGE);state.page=Math.max(0,Math.min(state.page,pages-1));$('rank-count').textContent=`${new Set(selected.map(x=>x.c.id)).size}个小区 · ${selected.length}套房源 · ${selected.some(x=>x.h.quality.status==='verified')?'已核符合品质条件的优先':'暂无品质条件全部核实符合的房源，按已核依据暂排'}`;$('ranking-list').replaceChildren(...rows.slice(state.page*PAGE,(state.page+1)*PAGE).map((item,i)=>card(item,state.page*PAGE+i)));$('rank-empty').hidden=rows.length>0;$('rank-page-info').textContent=pages?`第${state.page+1} / ${pages}页`:'';$('rank-previous').disabled=state.page===0;$('rank-next').disabled=state.page+1>=pages;}
 function reset(){['rank-query','rank-district','rank-station','rank-bedrooms','rank-quality'].forEach(id=>$(id).value='');$('rank-budget').value='all';state.page=0;state.planFavoritesOnly=favoritesPage;render();}
 for(const id of['rank-query','rank-district','rank-station','rank-budget','rank-bedrooms','rank-quality'])$(id).addEventListener(id==='rank-query'?'input':'change',()=>{state.page=0;render();});
 $('rank-reset').onclick=reset;$('rank-empty-reset').onclick=reset;

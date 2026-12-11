@@ -213,7 +213,7 @@
     "assets/vendor/leaflet.css": "a7837102824184820dfa198d1ebcd109ff6d0ff9a2672a074b9a1b4d147d04c6",
     "assets/vendor/leaflet.js": "db49d009c841f5ca34a888c96511ae936fd9f5533e90d8b2c4d57596f4e5641a",
     "community-coverage.json": "c6f211413feae598ec52de6d06e62bf694551ee1037243650fa0ddba6d7a3fed",
-    "current-houses.json": "c5a9f59378cd2ae4641cc812934ce5575fc98fcc6697b828c28d244f171091b3",
+    "current-houses.json": "5cec8ba8c90e770d936cf5727a2fd5d119fe70bd5914fc9e535a7afb54da22f5",
     "downloads/买房综合排序.xlsx": "72fa5921d543be2c1e10ea902df4329095584e85f75cc2da10f1ac4ae84876f9",
     "downloads/全量小区排查表.xlsx": "7fae952a3fefcab761873300dffe877ceb794ab980d438bdb15f9bcb68326a94",
     "downloads/全量排查进度.json": "52fd4ba67d2ee247de9721401837c361ea83f6fb0a82e8fb6571da6477c7b59b",
@@ -221,14 +221,14 @@
     "downloads/当前确认房源.xlsx": "d265411997f2456f7d9d949625dca145d1f9a43ec62726347cfa282a271f956d",
     "downloads/逐小区排查台账.csv": "7bc056bebbc0375701c314ddf07e7e7fc9c42ed24f25f24d49e2bd7fa52413ed",
     "downloads/首轮检索覆盖校验.json": "bd0eaee658aa2b43067a74cd680b4a44c33ebb92af886db6eb2f524aea2f42ac",
-    "favorites.html": "a59215d00884e5f54535ce391e37268ed2f971ed631b005e7f318caa539cfab0",
+    "favorites.html": "670b3fe43e8ce89227ada285b62d9806cd7548f900cc7fe55edecdface2040ff",
     "housing-source.js": "67aa9be2132d0ca46b71503cfbdccf9ecf8230e4c38b0db352c121681004d092",
-    "index.html": "6f8b1f482f2c237fab164a45cb018a6f8bdbf3b4a8659827c7d88dc3ddf8770e",
+    "index.html": "a1462e77cee6d4daebfc897883db09c1ebf9247d33a41ea9f97833f6835998b9",
     "metro-network.json": "9e517c94f659070c773e0c11287ae4b6519b3d59b5426ab5a87c9db461ba2b21",
     "plan-favorites.js": "21023adc99838d544e7d024e4e491f01549ceca93c7fc85b2108c3520affd63b",
     "ranking.css": "286a3749925b0089dcd823dae56ef362840a4f26c06fc64fe94f2ba23be7b008",
-    "ranking.html": "eb59ac0c527852131f6c22a5d84e829851ceb7bf38895ce9892a38a52e39ab24",
-    "ranking.js": "c5a38c547034293101f88fd6fd97da9aedacd3e8534b026b15df1241f19e2e19",
+    "ranking.html": "9eb7b0fe9334ada4f1d17330db8288acb103c6a2d4d8f636f72057ed2b6a2063",
+    "ranking.js": "25912d29d616a6738b4655d1834a909801c5d600802fd7afe3d76e7e5b43b16f",
     "styles.css": "06b5c4d5cc86c8279702c7e027b97c33c738c93c53c1204c6772bb59d9529db7"
   }
 }

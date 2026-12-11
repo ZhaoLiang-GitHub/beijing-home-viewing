@@ -584,7 +584,19 @@
             "area": 3.33,
             "layout": 100.0
           },
-          "commuteMinutes": 37.9
+          "commuteMinutes": 37.9,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/8f0e18421a86715fc1de.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "FY01122171",
@@ -928,7 +940,19 @@
             "area": 58.89,
             "layout": 80.0
           },
-          "commuteMinutes": 42.8
+          "commuteMinutes": 42.8,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/14ba9adc0120252a2e3a.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 48.62,
@@ -1515,7 +1539,19 @@
             "area": 43.33,
             "layout": 80.0
           },
-          "commuteMinutes": 52.5
+          "commuteMinutes": 52.5,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/1f93c50285653c866aee.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 42.48,
@@ -1564,7 +1600,19 @@
             "area": 57.78,
             "layout": 80.0
           },
-          "commuteMinutes": 55.4
+          "commuteMinutes": 55.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/7cac1dc689f8abe75dd6.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "FY01101788",
@@ -1588,7 +1636,19 @@
             "area": 58.89,
             "layout": 80.0
           },
-          "commuteMinutes": 55.4
+          "commuteMinutes": 55.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/b11e4931c0ee3a6d5f46.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 45.05,
@@ -1661,7 +1721,19 @@
             "area": 36.67,
             "layout": 80.0
           },
-          "commuteMinutes": 63.2
+          "commuteMinutes": 63.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/7432e0e8b571fd42d270.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "FY01143157",
@@ -2367,7 +2439,19 @@
             "area": 9.16,
             "layout": 80.0
           },
-          "commuteMinutes": 68.4
+          "commuteMinutes": 68.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/10a9157a15820e185094.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 23.47,
@@ -2489,7 +2573,19 @@
             "area": 45.21,
             "layout": 100.0
           },
-          "commuteMinutes": 35.0
+          "commuteMinutes": 35.0,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/5a0451f2ee5e151715a7.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "FY01135864",
@@ -2711,7 +2807,19 @@
             "area": 4.78,
             "layout": 80.0
           },
-          "commuteMinutes": 76.2
+          "commuteMinutes": 76.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/8c590cbddff9f49e0d8f.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "FY01143503",
@@ -3396,7 +3504,51 @@
             "area": 62.81,
             "layout": 80.0
           },
-          "commuteMinutes": 32.6
+          "commuteMinutes": 32.6,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/ed59b8737d5e8441ebf3.jpg"
+              },
+              "ventilation": {
+                "value": true,
+                "note": "图示指北朝上，南端卧室/客厅与北端卧室或厨房阳台分别有外窗，室内门打开后存在南北向对流路径；不是仅凭广告写南北通透。",
+                "plan": "assets/plans/ed59b8737d5e8441ebf3.jpg"
+              },
+              "allBright": {
+                "value": false,
+                "note": "图示卫生间没有绘制对外窗，故不按全明（包括厨卫）加分；现场如有未绘窗，须新证据修正。",
+                "plan": "assets/plans/ed59b8737d5e8441ebf3.jpg"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "本套图的指北朝上，客厅南侧有外窗或连通南阳台。",
+                "plan": "assets/plans/ed59b8737d5e8441ebf3.jpg"
+              },
+              "masterSouth": {
+                "value": true,
+                "note": "本套图较大的主卧位于南侧并有对外窗/阳台，朝向按图中指北核对。",
+                "plan": "assets/plans/ed59b8737d5e8441ebf3.jpg"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "本套图其余卧室朝北，未把客厅或主卧计入次卧朝南比例。",
+                "plan": "assets/plans/ed59b8737d5e8441ebf3.jpg",
+                "display": "次卧朝南0%"
+              },
+              "frontage": {
+                "value": 0.25,
+                "note": "本套图主体南北纵向较长、东西较窄；客厅和主卧在南，次卧在北，不把纵向大面积当作南向大面宽优势。",
+                "plan": "assets/plans/ed59b8737d5e8441ebf3.jpg",
+                "display": "偏狭长，南向2个主要房间"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 53.33,
@@ -3494,7 +3646,54 @@
             "area": 43.72,
             "layout": 100.0
           },
-          "commuteMinutes": 24.0
+          "commuteMinutes": 24.0,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/0fa887d36118e0fbbb16.png"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/0fa887d36118e0fbbb16.png"
+              },
+              "ventilation": {
+                "value": true,
+                "note": "指北朝上，北卧/厨房北窗与客厅及主卧南窗分列两端，有南北对流路径。",
+                "plan": "assets/plans/0fa887d36118e0fbbb16.png"
+              },
+              "allBright": {
+                "value": true,
+                "note": "放大图确认厨房北窗、卫生间西窗、三卧与客厅各有外窗/阳台采光，图示全明。",
+                "plan": "assets/plans/0fa887d36118e0fbbb16.png"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "客厅21.87㎡下侧连南阳台。",
+                "plan": "assets/plans/0fa887d36118e0fbbb16.png"
+              },
+              "masterSouth": {
+                "value": true,
+                "note": "卧室A11.51㎡下侧南窗明确。",
+                "plan": "assets/plans/0fa887d36118e0fbbb16.png"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "次卧B6.36㎡主要西窗、次卧C10.49㎡北/西窗，均未绘南窗。",
+                "plan": "assets/plans/0fa887d36118e0fbbb16.png"
+              },
+              "frontage": {
+                "value": 0.26,
+                "note": "图示横向总面宽约6.85米、南北总进深约13.28米，面宽/进深约0.52；南向主要房间只有客厅和主卧，整体仍偏深。",
+                "plan": "assets/plans/0fa887d36118e0fbbb16.png"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_512946177",
@@ -3518,7 +3717,19 @@
             "area": 36.04,
             "layout": 80.0
           },
-          "commuteMinutes": 24.0
+          "commuteMinutes": 24.0,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/e85d1442cbc8319e30da.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 61.29,
@@ -3567,7 +3778,19 @@
             "area": 81.51,
             "layout": 100.0
           },
-          "commuteMinutes": 21.0
+          "commuteMinutes": 21.0,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": null,
+                "note": "虽未见明显斜墙，但主体折线与阳台边界尚需更细核对，暂不认定为标准长方形。",
+                "plan": "assets/plans/c1522e084b25609caa0b.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 70.46,
@@ -3616,7 +3839,19 @@
             "area": 62.39,
             "layout": 100.0
           },
-          "commuteMinutes": 28.2
+          "commuteMinutes": 28.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/f62025f2ac22257c4700.png"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_486641277",
@@ -3640,7 +3875,24 @@
             "area": 72.61,
             "layout": 100.0
           },
-          "commuteMinutes": 28.2
+          "commuteMinutes": 28.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图存在斜向外墙/斜边阳台及非直角空间，不满足标准长方形、无斜墙要求。",
+                "plan": "assets/plans/93257a9c322a22c78a06.jpg"
+              },
+              "efficient": {
+                "value": false,
+                "note": "本套图厨房及客厅外侧斜边改变可用墙面，三间卧室以外的过渡空间多，不因115.35㎡建筑面积大认定高利用率。",
+                "plan": "assets/plans/93257a9c322a22c78a06.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_512526897",
@@ -3664,7 +3916,19 @@
             "area": 59.98,
             "layout": 100.0
           },
-          "commuteMinutes": 28.2
+          "commuteMinutes": 28.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/843f19399695f0a579c6.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_512526891",
@@ -3688,7 +3952,19 @@
             "area": 48.48,
             "layout": 80.0
           },
-          "commuteMinutes": 28.2
+          "commuteMinutes": 28.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/3aa4ea32c671e540a24c.png"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_510789811",
@@ -3712,7 +3988,19 @@
             "area": 59.04,
             "layout": 100.0
           },
-          "commuteMinutes": 28.2
+          "commuteMinutes": 28.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/3f68989c045da9e9ad35.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 70.43,
@@ -3810,7 +4098,19 @@
             "area": 100.0,
             "layout": 100.0
           },
-          "commuteMinutes": 50.4
+          "commuteMinutes": 50.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/cd104902df720aa8ad5d.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_510995411",
@@ -4222,7 +4522,24 @@
             "area": 37.23,
             "layout": 90.0
           },
-          "commuteMinutes": 18.9
+          "commuteMinutes": 18.9,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/d3467c5ab40913d57ea6.jpg"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/d3467c5ab40913d57ea6.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 65.83,
@@ -4706,7 +5023,49 @@
             "area": 63.0,
             "layout": 80.0
           },
-          "commuteMinutes": 48.5
+          "commuteMinutes": 48.5,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": true,
+                "note": "主要室内边界为平行直墙，整体接近矩形；上侧入户小凸部不形成室内斜角。",
+                "plan": "assets/plans/b807dad68c8f729ffade.jpg"
+              },
+              "allBright": {
+                "value": false,
+                "note": "卫生间6.6㎡外侧墙在图中未绘窗，储藏间6.4㎡也无对外窗。",
+                "plan": "assets/plans/b807dad68c8f729ffade.jpg"
+              },
+              "livingSouth": {
+                "value": false,
+                "note": "客厅24.9㎡位于北侧，南部由两间卧室占据，没有客厅南外窗。",
+                "plan": "assets/plans/b807dad68c8f729ffade.jpg"
+              },
+              "masterSouth": {
+                "value": true,
+                "note": "按图示指北朝上，卧室A14.7㎡下侧有南向外窗。",
+                "plan": "assets/plans/b807dad68c8f729ffade.jpg"
+              },
+              "secondarySouth": {
+                "value": 1,
+                "note": "另一间卧室B14.4㎡下侧同样有南窗。",
+                "plan": "assets/plans/b807dad68c8f729ffade.jpg"
+              },
+              "frontage": {
+                "value": 0.68,
+                "note": "图示东西总宽约8.78米，南北约9.35米；两间卧室都在南侧，客厅在北侧，面宽/进深约0.94。",
+                "plan": "assets/plans/b807dad68c8f729ffade.jpg"
+              },
+              "efficient": {
+                "value": null,
+                "note": "6.4㎡储藏间有明确储物用途，家具及动线仍需细核；不因106.7㎡建筑面积大就直接认定高利用率。",
+                "plan": "assets/plans/b807dad68c8f729ffade.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 53.45,
@@ -4853,7 +5212,19 @@
             "area": 33.48,
             "layout": 80.0
           },
-          "commuteMinutes": 40.3
+          "commuteMinutes": 40.3,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/17f3f35816cbcee01f9b.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 53.51,
@@ -5147,7 +5518,56 @@
             "area": 60.71,
             "layout": 100.0
           },
-          "commuteMinutes": 50.6
+          "commuteMinutes": 50.6,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": true,
+                "note": "本套图主体沿两组平行直墙展开；阳台的小幅外凸单列，不将其视作室内斜墙。",
+                "plan": "assets/plans/8105a9c966eb90e741e1.png"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/8105a9c966eb90e741e1.png"
+              },
+              "ventilation": {
+                "value": true,
+                "note": "图示指北朝上，南端卧室/客厅与北端卧室或厨房阳台分别有外窗，室内门打开后存在南北向对流路径；不是仅凭广告写南北通透。",
+                "plan": "assets/plans/8105a9c966eb90e741e1.png"
+              },
+              "allBright": {
+                "value": false,
+                "note": "图示卫生间没有绘制对外窗，故不按全明（包括厨卫）加分；现场如有未绘窗，须新证据修正。",
+                "plan": "assets/plans/8105a9c966eb90e741e1.png"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "本套图的指北朝上，客厅南侧有外窗或连通南阳台。",
+                "plan": "assets/plans/8105a9c966eb90e741e1.png"
+              },
+              "masterSouth": {
+                "value": true,
+                "note": "本套图较大的主卧位于南侧并有对外窗/阳台，朝向按图中指北核对。",
+                "plan": "assets/plans/8105a9c966eb90e741e1.png"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "本套图其余卧室朝北，未把客厅或主卧计入次卧朝南比例。",
+                "plan": "assets/plans/8105a9c966eb90e741e1.png",
+                "display": "次卧朝南0%"
+              },
+              "frontage": {
+                "value": 0.22,
+                "note": "图示横向总面宽约6.7米，南北进深（含南北阳台）约15.46米，面宽/进深约0.43；南向主要房间为客厅和主卧，三居呈狭长展开，不算面宽大、进深浅。",
+                "plan": "assets/plans/8105a9c966eb90e741e1.png",
+                "display": "面宽/进深约0.43，南向2个主要房间"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_512341405",
@@ -5171,7 +5591,56 @@
             "area": 61.34,
             "layout": 80.0
           },
-          "commuteMinutes": 50.6
+          "commuteMinutes": 50.6,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": true,
+                "note": "本套图主体沿两组平行直墙展开；阳台的小幅外凸单列，不将其视作室内斜墙。",
+                "plan": "assets/plans/718a426bc2a1825d9811.jpg"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/718a426bc2a1825d9811.jpg"
+              },
+              "ventilation": {
+                "value": true,
+                "note": "图示指北朝上，南端卧室/客厅与北端卧室或厨房阳台分别有外窗，室内门打开后存在南北向对流路径；不是仅凭广告写南北通透。",
+                "plan": "assets/plans/718a426bc2a1825d9811.jpg"
+              },
+              "allBright": {
+                "value": false,
+                "note": "图示卫生间没有绘制对外窗，故不按全明（包括厨卫）加分；现场如有未绘窗，须新证据修正。",
+                "plan": "assets/plans/718a426bc2a1825d9811.jpg"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "本套图的指北朝上，客厅南侧有外窗或连通南阳台。",
+                "plan": "assets/plans/718a426bc2a1825d9811.jpg"
+              },
+              "masterSouth": {
+                "value": true,
+                "note": "本套图较大的主卧位于南侧并有对外窗/阳台，朝向按图中指北核对。",
+                "plan": "assets/plans/718a426bc2a1825d9811.jpg"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "本套图其余卧室朝北，未把客厅或主卧计入次卧朝南比例。",
+                "plan": "assets/plans/718a426bc2a1825d9811.jpg",
+                "display": "次卧朝南0%"
+              },
+              "frontage": {
+                "value": 0.29,
+                "note": "图示横向面宽约6.9米，南北总进深约16.1米，面宽/进深约0.43；南向为客厅及主卧，不能因105.21㎡大就认定南向面宽充足。",
+                "plan": "assets/plans/718a426bc2a1825d9811.jpg",
+                "display": "面宽/进深约0.43，南向2个主要房间"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 61.63,
@@ -5269,7 +5738,44 @@
             "area": 14.56,
             "layout": 80.0
           },
-          "commuteMinutes": 37.8
+          "commuteMinutes": 37.8,
+          "layoutQuality": {
+            "checks": {
+              "ventilation": {
+                "value": false,
+                "note": "图示两卧分别由西窗和东阳台采光，没有南北两侧外窗对流，横向展开不等于南北通透。",
+                "plan": "assets/plans/2795670aa8b24dce86be.png"
+              },
+              "allBright": {
+                "value": false,
+                "note": "中部卫生间2.99㎡在图上没有对外窗。",
+                "plan": "assets/plans/2795670aa8b24dce86be.png"
+              },
+              "livingSouth": {
+                "value": false,
+                "note": "客厅13.43㎡位于中部，南侧为实体外墙，图中未绘南窗。",
+                "plan": "assets/plans/2795670aa8b24dce86be.png"
+              },
+              "masterSouth": {
+                "value": false,
+                "note": "较大卧室B18.91㎡主要经东侧阳台采光，南侧没有绘窗。",
+                "plan": "assets/plans/2795670aa8b24dce86be.png"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "卧室A9.04㎡外窗朝西，未见朝南次卧。",
+                "plan": "assets/plans/2795670aa8b24dce86be.png"
+              },
+              "frontage": {
+                "value": 0,
+                "note": "图示面宽虽约15米、进深约4.35米，但主要采光朝东/西，南向没有多个主要房间外窗，不作为南向大面宽优势。",
+                "plan": "assets/plans/2795670aa8b24dce86be.png"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_511526680",
@@ -5538,7 +6044,44 @@
             "area": 29.91,
             "layout": 80.0
           },
-          "commuteMinutes": 45.2
+          "commuteMinutes": 45.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图北侧有明显深凹口，主体并非标准长方形。",
+                "plan": "assets/plans/17513aa4b87bf4e1a668.png"
+              },
+              "ventilation": {
+                "value": false,
+                "note": "两卧主要朝西，图示南北间没有明确连续对流路径。",
+                "plan": "assets/plans/17513aa4b87bf4e1a668.png"
+              },
+              "livingSouth": {
+                "value": false,
+                "note": "客厅北侧窗明确，南侧外墙未绘客厅外窗。",
+                "plan": "assets/plans/17513aa4b87bf4e1a668.png"
+              },
+              "masterSouth": {
+                "value": false,
+                "note": "卧室A9.4㎡位于西侧，主要经西阳台采光。",
+                "plan": "assets/plans/17513aa4b87bf4e1a668.png"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "卧室B8.4㎡外窗朝西，没有绘南向卧室外窗。",
+                "plan": "assets/plans/17513aa4b87bf4e1a668.png"
+              },
+              "frontage": {
+                "value": 0,
+                "note": "横向宽但卧室主要朝西、客厅主要朝北，不能把横向尺寸当作南向采光面宽。",
+                "plan": "assets/plans/17513aa4b87bf4e1a668.png"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 39.69,
@@ -5587,7 +6130,19 @@
             "area": 49.36,
             "layout": 80.0
           },
-          "commuteMinutes": 41.4
+          "commuteMinutes": 41.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": null,
+                "note": "虽未见明显斜墙，但主体折线与阳台边界尚需更细核对，暂不认定为标准长方形。",
+                "plan": "assets/plans/ff2be1834f29e687c4b1.png"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_486641255",
@@ -5611,7 +6166,24 @@
             "area": 69.02,
             "layout": 100.0
           },
-          "commuteMinutes": 41.4
+          "commuteMinutes": 41.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/cbb7017c41e7ea17eb03.jpg"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/cbb7017c41e7ea17eb03.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 59.0,
@@ -5709,7 +6281,19 @@
             "area": 66.49,
             "layout": 100.0
           },
-          "commuteMinutes": 38.2
+          "commuteMinutes": 38.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/f4a2970f042ee231c5f8.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 51.3,
@@ -5758,7 +6342,24 @@
             "area": 36.22,
             "layout": 80.0
           },
-          "commuteMinutes": 27.7
+          "commuteMinutes": 27.7,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图存在斜向外墙/斜边阳台及非直角空间，不满足标准长方形、无斜墙要求。",
+                "plan": "assets/plans/f6c44768c66ee3d88a1e.jpg"
+              },
+              "efficient": {
+                "value": false,
+                "note": "卧室/阳台一侧为斜向围合，存在非直角转角，标准柜体与家具沿墙利用受限。",
+                "plan": "assets/plans/f6c44768c66ee3d88a1e.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_511463248",
@@ -5782,7 +6383,24 @@
             "area": 37.61,
             "layout": 80.0
           },
-          "commuteMinutes": 27.7
+          "commuteMinutes": 27.7,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图存在斜向外墙/斜边阳台及非直角空间，不满足标准长方形、无斜墙要求。",
+                "plan": "assets/plans/700ccf68412d2de10947.jpg"
+              },
+              "efficient": {
+                "value": false,
+                "note": "两卧旁为三角/斜边阳台区域，规则可用空间不能按外轮廓面积直接累计。",
+                "plan": "assets/plans/700ccf68412d2de10947.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_512089722",
@@ -5806,7 +6424,24 @@
             "area": 23.83,
             "layout": 80.0
           },
-          "commuteMinutes": 27.7
+          "commuteMinutes": 27.7,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/8a07956c04a72d7a3590.jpg"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/8a07956c04a72d7a3590.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_513101852",
@@ -5830,7 +6465,19 @@
             "area": 37.84,
             "layout": 80.0
           },
-          "commuteMinutes": 27.7
+          "commuteMinutes": 27.7,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": true,
+                "note": "本套图主体沿两组平行直墙展开；阳台的小幅外凸单列，不将其视作室内斜墙。",
+                "plan": "assets/plans/2651dbcbd003126454e5.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 53.61,
@@ -5879,7 +6526,24 @@
             "area": 42.33,
             "layout": 80.0
           },
-          "commuteMinutes": 57.4
+          "commuteMinutes": 57.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/4279e565f1bf81ece4fa.jpg"
+              },
+              "efficient": {
+                "value": false,
+                "note": "图示过道8.0㎡、洗手区5.6㎡，连续转换空间占用较多；不能只因88.1㎡建筑面积就认定高利用。",
+                "plan": "assets/plans/4279e565f1bf81ece4fa.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_486696088",
@@ -5903,7 +6567,24 @@
             "area": 43.47,
             "layout": 80.0
           },
-          "commuteMinutes": 57.4
+          "commuteMinutes": 57.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/69cf20d159032077edf9.jpg"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/69cf20d159032077edf9.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_513018805",
@@ -5927,7 +6608,19 @@
             "area": 22.43,
             "layout": 80.0
           },
-          "commuteMinutes": 57.4
+          "commuteMinutes": 57.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/49db757f12341d505814.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_486551909",
@@ -5951,7 +6644,19 @@
             "area": 26.39,
             "layout": 80.0
           },
-          "commuteMinutes": 57.4
+          "commuteMinutes": 57.4,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/120d128021e4e32c2a75.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 39.03,
@@ -6171,7 +6876,49 @@
             "area": 49.73,
             "layout": 100.0
           },
-          "commuteMinutes": 39.3
+          "commuteMinutes": 39.3,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "实际图外轮廓多处明显阶梯折进，不是标准长方形。",
+                "plan": "assets/plans/b833aa9d6b3afc9d81ea.png"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "图示下方客厅B有南外窗；北侧客厅A不算南向。",
+                "plan": "assets/plans/b833aa9d6b3afc9d81ea.png"
+              },
+              "masterSouth": {
+                "value": false,
+                "note": "较大的卧室A12.2㎡主要经西侧阳台采光，南侧并未绘窗。",
+                "plan": "assets/plans/b833aa9d6b3afc9d81ea.png"
+              },
+              "secondarySouth": {
+                "value": 0.5,
+                "note": "卧室C5.6㎡南窗明确，北侧卧室B不朝南；2间次卧中1间朝南。",
+                "plan": "assets/plans/b833aa9d6b3afc9d81ea.png"
+              },
+              "allBright": {
+                "value": false,
+                "note": "北侧卫生间B4.4㎡图上没有对外窗。",
+                "plan": "assets/plans/b833aa9d6b3afc9d81ea.png"
+              },
+              "efficient": {
+                "value": false,
+                "note": "两块客厅被长横向转换区分隔，主体凹凸且北卧未拍摄，不能将94.76㎡建筑面积直接当作有效可用面积。",
+                "plan": "assets/plans/b833aa9d6b3afc9d81ea.png"
+              },
+              "frontage": {
+                "value": 0.44,
+                "note": "东西面宽约11.9米、南北约7.6米，但南向只有客厅B与小卧室C，其余主房间在北/西，不能因总宽大就给满分。",
+                "plan": "assets/plans/b833aa9d6b3afc9d81ea.png"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 48.11,
@@ -6612,7 +7359,19 @@
             "area": 14.33,
             "layout": 80.0
           },
-          "commuteMinutes": 34.2
+          "commuteMinutes": 34.2,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/17a92690aeefd494df35.png"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 36.66,
@@ -6710,7 +7469,49 @@
             "area": 57.91,
             "layout": 80.0
           },
-          "commuteMinutes": 73.1
+          "commuteMinutes": 73.1,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套主体为明显L形，下部两卧与上部餐卫错位，非标准长方形。",
+                "plan": "assets/plans/306a4f5764c52938b4f0.png"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "客厅经下侧南阳台采光。",
+                "plan": "assets/plans/306a4f5764c52938b4f0.png"
+              },
+              "masterSouth": {
+                "value": true,
+                "note": "主卧12.6㎡下侧南窗明确。",
+                "plan": "assets/plans/306a4f5764c52938b4f0.png"
+              },
+              "secondarySouth": {
+                "value": 1,
+                "note": "唯一的次卧11.8㎡下侧同样有南窗。",
+                "plan": "assets/plans/306a4f5764c52938b4f0.png"
+              },
+              "allBright": {
+                "value": false,
+                "note": "北部卫生间在图中未绘对外窗。",
+                "plan": "assets/plans/306a4f5764c52938b4f0.png"
+              },
+              "efficient": {
+                "value": true,
+                "note": "两间卧室和客厅可沿直墙布置，餐厅有独立桌位；L形短板单独扣分，不把它误写成所有室内空间都不能用。",
+                "plan": "assets/plans/306a4f5764c52938b4f0.png"
+              },
+              "frontage": {
+                "value": 0.73,
+                "note": "南侧主卧、次卧、客厅连续展开，南向主要面宽约11.1米；整体进深约10米，但L形上部不能当作矩形面积，面宽优势与形状短板分开计。",
+                "plan": "assets/plans/306a4f5764c52938b4f0.png"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 32.47,
@@ -7052,7 +7853,24 @@
             "area": 83.99,
             "layout": 100.0
           },
-          "commuteMinutes": 30.7
+          "commuteMinutes": 30.7,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/735db2265eaac16dda42.jpg"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/735db2265eaac16dda42.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 62.4,
@@ -7101,7 +7919,19 @@
             "area": 50.12,
             "layout": 80.0
           },
-          "commuteMinutes": 53.1
+          "commuteMinutes": 53.1,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/a376f73a52a6816af84f.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 52.53,
@@ -7150,7 +7980,54 @@
             "area": 75.03,
             "layout": 100.0
           },
-          "commuteMinutes": 23.1
+          "commuteMinutes": 23.1,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/39a7b6a2847a55f42e75.jpg"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/39a7b6a2847a55f42e75.jpg"
+              },
+              "ventilation": {
+                "value": true,
+                "note": "放大图中北侧卧室与南侧客厅/主卧均有外窗，室内门开启后可形成南北对流。",
+                "plan": "assets/plans/39a7b6a2847a55f42e75.jpg"
+              },
+              "allBright": {
+                "value": false,
+                "note": "放大图卫生间外侧未绘对外窗，不能按全明加分。",
+                "plan": "assets/plans/39a7b6a2847a55f42e75.jpg"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "按本套指北，客厅下侧接南阳台。",
+                "plan": "assets/plans/39a7b6a2847a55f42e75.jpg"
+              },
+              "masterSouth": {
+                "value": true,
+                "note": "图示卧室A在下侧，接南窗/阳台。",
+                "plan": "assets/plans/39a7b6a2847a55f42e75.jpg"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "其余两卧在北侧，未绘南向外窗。",
+                "plan": "assets/plans/39a7b6a2847a55f42e75.jpg"
+              },
+              "frontage": {
+                "value": 0.2,
+                "note": "图示以南北纵向展开，南向仅主卧和客厅，面宽相对进深偏小，不按大面宽浅进深加分。",
+                "plan": "assets/plans/39a7b6a2847a55f42e75.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_513102053",
@@ -7174,7 +8051,54 @@
             "area": 57.61,
             "layout": 100.0
           },
-          "commuteMinutes": 23.1
+          "commuteMinutes": 23.1,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/2f71abb1034221e94154.jpg"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/2f71abb1034221e94154.jpg"
+              },
+              "ventilation": {
+                "value": true,
+                "note": "放大图中北侧卧室与南侧客厅/主卧均有外窗，室内门开启后可形成南北对流。",
+                "plan": "assets/plans/2f71abb1034221e94154.jpg"
+              },
+              "allBright": {
+                "value": false,
+                "note": "放大图卫生间外侧未绘对外窗，不能按全明加分。",
+                "plan": "assets/plans/2f71abb1034221e94154.jpg"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "按本套指北，客厅下侧接南阳台。",
+                "plan": "assets/plans/2f71abb1034221e94154.jpg"
+              },
+              "masterSouth": {
+                "value": true,
+                "note": "图示卧室A在下侧，接南窗/阳台。",
+                "plan": "assets/plans/2f71abb1034221e94154.jpg"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "其余两卧在北侧，未绘南向外窗。",
+                "plan": "assets/plans/2f71abb1034221e94154.jpg"
+              },
+              "frontage": {
+                "value": 0.2,
+                "note": "图示以南北纵向展开，南向仅主卧和客厅，面宽相对进深偏小，不按大面宽浅进深加分。",
+                "plan": "assets/plans/2f71abb1034221e94154.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 73.53,
@@ -7272,7 +8196,24 @@
             "area": 41.17,
             "layout": 80.0
           },
-          "commuteMinutes": 15.8
+          "commuteMinutes": 15.8,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套图主体有明显折进/外凸，不能按标准长方形计分；房间能摆下家具不等于整套规整。",
+                "plan": "assets/plans/1980c51fbffa886a0d5d.jpg"
+              },
+              "efficient": {
+                "value": true,
+                "note": "本套图卧室可沿直墙摆床，客餐厅有可用的连续矩形区域；门口转换空间较集中，未见明显尖角死区或单独的长折返走廊。此项为图示空间利用判断，不是得房率实测。",
+                "plan": "assets/plans/1980c51fbffa886a0d5d.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         }
       ],
       "score": 55.39,
@@ -7321,7 +8262,19 @@
             "area": 100.0,
             "layout": 100.0
           },
-          "commuteMinutes": 57.0
+          "commuteMinutes": 57.0,
+          "layoutQuality": {
+            "checks": {
+              "regularShape": {
+                "value": false,
+                "note": "本套实际图可见斜向围墙、尖角或明显折角，不是标准长方形主体；不借建筑面积或包围盒宽度将其视为规整户型。",
+                "plan": "assets/plans/ddc326b7c4e287b2e9ae.jpg"
+              }
+            },
+            "checked_at": "2026-12-11T17:16:21+08:00",
+            "method": "本套已保存实际户型图人工复核，未明确的尺寸、窗、朝向留待核",
+            "criteria_version": 2
+          }
         },
         {
           "id": "fang:3_511993742",
@@ -7504,5 +8457,27 @@
     "note": "这是当前已确认房源的比较分，不代表全市场排序或成交价判断；所有分项0至100。地铁时间沿用估计，建筑面积按挂牌记载。",
     "updated": "2026-12-11T16:09:33+08:00"
   },
-  "imageCount": 202
+  "imageCount": 202,
+  "layoutPreference": {
+    "version": 2,
+    "updated_at": "2026-12-11T17:16:21+08:00",
+    "weights": {
+      "quality": 0.6,
+      "price": 0.2,
+      "location": 0.15,
+      "area": 0.05
+    },
+    "criteria": {
+      "ventilation": 15,
+      "allBright": 15,
+      "livingSouth": 10,
+      "masterSouth": 10,
+      "secondarySouth": 10,
+      "regularShape": 10,
+      "efficient": 15,
+      "frontage": 15
+    },
+    "reviewed_houses": 46,
+    "note": "南北通透、全明、南向主要房间、标准长方形、无斜墙、空间利用及南向面宽/进深优先；未知项不当已符合。"
+  }
 }
