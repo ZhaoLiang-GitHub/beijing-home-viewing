@@ -11,7 +11,7 @@ def verify(root,source=None,site_url=None,full=False):
         assert hashlib.sha256((root/p).read_bytes()).hexdigest()==sha,'Repository hash mismatch: '+rel
         if source:assert (Path(source)/p).read_bytes()==(root/p).read_bytes(),'Export mismatch: '+rel
     base=(site_url or manifest['public_url']).rstrip('/')+'/'
-    selected=list(files)if full else ['current-houses.json','community-coverage.json','metro-network.json','app.js','ranking.js','plan-favorites.js','styles.css','ranking.css']
+    selected=list(files)if full else ['current-houses.json','community-coverage.json','metro-network.json','app.js','ranking.js','plan-favorites.js','housing-source.js','styles.css','ranking.css']
     selected=list(dict.fromkeys(['index.html','ranking.html','favorites.html']+selected))
     def check(rel):
         req=urllib.request.Request(base+urllib.parse.quote(rel),headers={'User-Agent':'Housing snapshot alignment check'})

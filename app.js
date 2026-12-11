@@ -1,21 +1,22 @@
+(async()=>{
 'use strict';
-const DATA=JSON.parse(document.getElementById('housing-data').textContent);
+const DATA=await window.HousingSource.data;await window.PlanFavorites.ready;
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const PF=window.PlanFavorites;
 const state={page:0,selected:'',favoritesOnly:false,planFavoritesOnly:false};const PAGE_SIZE=12;let map,markerLayer,currentGroups=[];
-let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('housing-confirmed-favorites-v2')||'[]'));}catch{}
+
 const expanded=new Set();const dialog=$('photo-dialog');let gallery={house:null,index:0};
 const fmt=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2});
 const layoutKind=h=>Number(h.scores?.layout)===90?'study':Number(h.scores?.layout)===100?'three':'two';
 function filtered(ignoreSelection=false){
  const district=$('district').value,layout=$('bedrooms').value,walk=+$('walk').value||Infinity,[min,max]=$('budget').value.split('-').map(Number);
- let groups=DATA.communities.filter(c=>(!district||c.district===district)&&c.walk<=walk).map(c=>({...c,houses:c.houses.filter(h=>h.price>=min&&h.price<=max&&(!layout||layoutKind(h)===layout)&&(!state.planFavoritesOnly||PF.hasHouse(h)))})).filter(c=>c.houses.length&&(ignoreSelection||!state.selected||c.id===state.selected)&&(!state.favoritesOnly||favorites.has(c.id)));
+ let groups=DATA.communities.filter(c=>(!district||c.district===district)&&c.walk<=walk).map(c=>({...c,houses:c.houses.filter(h=>h.price>=min&&h.price<=max&&(!layout||layoutKind(h)===layout)&&(!state.planFavoritesOnly||PF.hasHouse(h)))})).filter(c=>c.houses.length&&(ignoreSelection||!state.selected||c.id===state.selected)&&(!state.favoritesOnly||PF.hasCommunity(c.id)));
  groups.forEach(c=>c.houses.sort((a,b)=>b.score-a.score||a.rank-b.rank));
  groups.sort((a,b)=>Math.max(...b.houses.map(h=>h.score))-Math.max(...a.houses.map(h=>h.score))||a.rank-b.rank);
  return groups;
 }
-function storeFavorites(){try{localStorage.setItem('housing-confirmed-favorites-v2',JSON.stringify([...favorites]));}catch{}}
+
 function listing(h,c){
  const row=el('article',undefined,'listing');const im=el('button',undefined,'floorplan-button');im.type='button';im.setAttribute('aria-label',`查看${c.name} ${h.price}万元房源的户型图`);
  const img=el('img');const preview=state.planFavoritesOnly?h.plans.find(path=>PF.has(h,path))||h.plans[0]:h.plans[0];img.src=preview;img.alt=`${c.name} ${h.layout} 户型图`;img.loading='lazy';img.width=175;img.height=170;im.append(img,el('span',`${h.plans.length}张 · 点击放大`,'image-count'));im.onclick=()=>openGallery(h,c,h.plans.indexOf(preview));const previewBox=el('div',undefined,'plan-preview');previewBox.append(im,PF.bind(el('button'),h,preview));
@@ -26,7 +27,7 @@ function listing(h,c){
 function community(c){
  const card=el('article',undefined,'community');card.id='community-'+c.id.replace(/[^a-zA-Z0-9]/g,'');
  const head=el('div',undefined,'community-head'),heading=el('div');heading.append(el('h4',c.name),el('div',`${c.district} · ${c.station}站`,'community-sub'));
- const fav=el('button',favorites.has(c.id)?'已收藏小区':'收藏小区','favorite');fav.type='button';fav.setAttribute('aria-pressed',String(favorites.has(c.id)));fav.setAttribute('aria-label',`收藏${c.name}`);fav.onclick=()=>{favorites.has(c.id)?favorites.delete(c.id):favorites.add(c.id);storeFavorites();render();};head.append(heading,fav);
+ const fav=PF.bindCommunity(el('button',undefined,'favorite'),c);head.append(heading,fav);
  const meta=el('div',undefined,'community-meta');meta.append(el('span',`入口步行 ${fmt(c.walk)}米`,'tag'),el('span',`已核符合 ${c.confirmedCount}套`,'tag neutral'));if(c.metroMinutes)meta.append(el('span',`地铁到西二旗约${c.metroMinutes}分`,'tag neutral'));
 
  card.append(head,meta);const show=expanded.has(c.id)?c.houses:c.houses.slice(0,2);show.forEach(h=>card.append(listing(h,c)));
@@ -84,7 +85,7 @@ function updateMap(fit){
  if(fit&&bounds.length){bounds.push(DATA.destination.wgs.slice().reverse());map.fitBounds(bounds,{padding:[30,30],maxZoom:15});}
 }
 async function loadMapData(){
- const results=await Promise.allSettled([fetch('community-coverage.json').then(r=>{if(!r.ok)throw Error('coverage');return r.json();}),fetch('metro-network.json').then(r=>{if(!r.ok)throw Error('metro');return r.json();})]);
+ const results=await Promise.allSettled([window.HousingSource.read('community-coverage.json'),window.HousingSource.read('metro-network.json')]);
  if(results[0].status==='fulfilled'){coverage=results[0].value;updateMap(false);}else{$('map-count').textContent='小区地图资料读取失败，请刷新页面。';}
  if(results[1].status==='fulfilled'){metro=results[1].value;drawMetro();}else{$('metro-date').textContent='地铁资料读取失败，请刷新页面。';}
 }
@@ -99,3 +100,5 @@ $('clear-selection').onclick=()=>{state.selected='';state.page=0;render();};
 $('community-total').textContent=DATA.communities.length;$('house-total').textContent=DATA.communities.reduce((n,c)=>n+c.houses.length,0);$('plan-total').textContent=DATA.imageCount;$('updated').textContent='清单更新：'+DATA.updated.slice(0,16).replace('T',' ');$('source-summary').textContent='资料来源：'+DATA.sources.join('、')+'。价格与户型均保留原挂牌链接。';render();
 
 initMap();loadMapData();
+
+})().catch(error=>window.HousingSource.showError(error));

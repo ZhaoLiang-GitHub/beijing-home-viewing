@@ -3,7 +3,7 @@
 from pathlib import Path
 import argparse,hashlib,json,shutil,re
 from public_export import sanitize_dist
-FILES={'index.html','ranking.html','favorites.html','app.js','ranking.js','plan-favorites.js','styles.css','ranking.css','current-houses.json','community-coverage.json','metro-network.json'}
+FILES={'index.html','ranking.html','favorites.html','app.js','ranking.js','plan-favorites.js','housing-source.js','styles.css','ranking.css','current-houses.json','community-coverage.json','metro-network.json'}
 FOLDERS={'assets','downloads'}
 def sync(source,destination):
     source=Path(source).resolve();destination=Path(destination).resolve();assert source!=destination

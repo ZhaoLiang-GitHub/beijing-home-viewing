@@ -1,26 +1,19 @@
 'use strict';
-(() => {
- const KEY='housing-plan-favorites-v1',listeners=new Set();
- let values=new Set(),persistent=true;
- function read(){try{const data=JSON.parse(localStorage.getItem(KEY)||'[]');values=new Set(Array.isArray(data)?data.filter(x=>typeof x==='string'):[]);}catch{values=new Set();persistent=false;}}
- read();
+(()=>{
+ const source=window.HousingSource,listeners=new Set();let plans=new Set(),communities=new Set(),canEdit=false,loaded=false,pending=false,error='',chain=Promise.resolve();
  const key=(h,path)=>`${h.id}|${path.split('/').pop()}`;
- const has=(h,path)=>values.has(key(h,path));
- const hasHouse=h=>h.plans.some(path=>has(h,path));
- function notify(){listeners.forEach(fn=>fn());}
- function toggle(h,path){const k=key(h,path);values.has(k)?values.delete(k):values.add(k);try{localStorage.setItem(KEY,JSON.stringify([...values]));}catch{persistent=false;}notify();}
- function bind(button,h,path){
-  const selected=has(h,path);button.type='button';button.classList.add('plan-favorite');button.dataset.planFavorite=key(h,path);
-  button.textContent=selected?'已收藏户型':'收藏户型';button.setAttribute('aria-pressed',String(selected));
-  button.setAttribute('aria-label',`${selected?'取消收藏':'收藏'}${h.id}的第${h.plans.indexOf(path)+1}张户型图`);
-  button.onclick=()=>{const focused=document.activeElement===button;toggle(h,path);if(focused&&!button.isConnected){const replacement=[...document.querySelectorAll('[data-plan-favorite]')].find(x=>x.dataset.planFavorite===key(h,path));(replacement||document.querySelector('[data-plan-favorites-filter]'))?.focus({preventScroll:true});}};
-  return button;
- }
- function updateFilter(button,data,active){
-  const count=data.communities.reduce((sum,c)=>sum+c.houses.reduce((n,h)=>n+h.plans.filter(path=>has(h,path)).length,0),0);
-  button.textContent=`只看收藏户型（${count}）`;button.setAttribute('aria-pressed',String(active));
-  const note=document.getElementById('plan-storage-note');if(note)note.textContent=persistent?'收藏保存在当前浏览器，地图与排序页共用。':'此浏览器暂时无法保存，收藏仅本次页面有效。';
- }
- window.addEventListener('storage',e=>{if(e.key===KEY||e.key===null){read();notify();}});
- window.PlanFavorites={has,hasHouse,bind,updateFilter,subscribe:fn=>listeners.add(fn)};
+ const has=(h,path)=>plans.has(key(h,path)),hasHouse=h=>h.plans.some(path=>has(h,path));
+ function notify(){listeners.forEach(fn=>fn());updateNote();}
+ function accept(data){plans=new Set(data.planKeys);communities=new Set(data.communityIds);loaded=true;error='';}
+ function updateNote(){let note=document.getElementById('plan-storage-note');if(!note){note=document.createElement('p');note.id='plan-storage-note';document.querySelector('header').after(note);}note.replaceChildren();note.setAttribute('aria-live','polite');note.append(document.createTextNode(error||(!loaded?'正在读取站点收藏…':pending?'正在保存到站点…':canEdit?'收藏统一保存在站点。':'站点收藏 · 只读展示。')));if(!canEdit){const a=document.createElement('a');a.href=source.editableOrigin?'/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname):source.site+'/favorites.html';a.target='_top';a.textContent=source.editableOrigin?' 使用站点所有者账号登录管理':' 前往站点管理收藏';note.append(a);}}
+ async function read(){const r=await fetch(source.base+'/api/favorites',{cache:'no-store',credentials:source.editableOrigin?'same-origin':'omit'});if(!r.ok)throw Error('收藏同步失败，请刷新重试');accept(await r.json());}
+ async function write(operations){const r=await fetch(source.base+'/api/favorites',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({operations})});if(!r.ok)throw Error('收藏未保存，请检查登录后重试');accept(await r.json());}
+ function set(kind,itemKey,selected){if(!canEdit||pending)return Promise.resolve();pending=true;notify();chain=chain.catch(()=>{}).then(async()=>{try{await write([{kind,key:itemKey,selected}]);}catch(e){error=e.message;}finally{pending=false;notify();}});return chain;}
+ function bindState(button,kind,itemKey,label){const selected=(kind==='plan'?plans:communities).has(itemKey);button.type='button';button.classList.add('plan-favorite');button.dataset.planFavorite=itemKey;button.textContent=(selected?'已收藏':'收藏')+label;button.setAttribute('aria-pressed',String(selected));button.disabled=!canEdit||pending;button.title=canEdit?'统一保存至站点':'收藏由站点所有者统一管理';button.onclick=()=>{const focus=document.activeElement===button;return set(kind,itemKey,!selected).finally(()=>{if(focus&&!button.isConnected)[...document.querySelectorAll('[data-plan-favorite]')].find(b=>b.dataset.planFavorite===itemKey)?.focus({preventScroll:true});});};return button;}
+ async function migrate(){if(!canEdit)return;try{if(localStorage.getItem('housing-site-favorites-imported-v1'))return;const ops=[];for(const [storageKey,kind]of[['housing-plan-favorites-v1','plan'],['housing-confirmed-favorites-v2','community']]){let old;try{old=JSON.parse(localStorage.getItem(storageKey)||'[]');}catch{continue;}if(Array.isArray(old))for(const k of old)if(typeof k==='string'&&k.length&&k.length<=300)ops.push({kind,key:k,selected:true});}for(let i=0;i<ops.length;i+=500)await write(ops.slice(i,i+500));localStorage.setItem('housing-site-favorites-imported-v1','1');}catch(e){error='旧收藏迁移未完成，原记录仍保留；请刷新重试。';}}
+ const ready=(async()=>{try{await read();if(source.editableOrigin){const r=await fetch('/api/session',{cache:'no-store'});if(r.ok)canEdit=(await r.json()).canEdit;await migrate();}}catch(e){error=e.message;}notify();})();
+ function updateFilter(button,data,active){const count=data.communities.reduce((sum,c)=>sum+c.houses.reduce((n,h)=>n+h.plans.filter(path=>has(h,path)).length,0),0);button.textContent=`只看收藏户型（${count}）`;button.setAttribute('aria-pressed',String(active));updateNote();}
+ window.PlanFavorites={ready,has,hasHouse,hasCommunity:id=>communities.has(id),bind:(button,h,path)=>bindState(button,'plan',key(h,path),'户型'),bindCommunity:(button,c)=>bindState(button,'community',c.id,'小区'),updateFilter,subscribe:fn=>listeners.add(fn)};
+ setInterval(()=>{if(!pending)read().then(notify).catch(e=>{error=e.message;notify();});},30000);
+ window.addEventListener('focus',()=>{if(!pending)read().then(notify).catch(()=>{});});
 })();

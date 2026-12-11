@@ -1,3 +1,4 @@
+(async()=>{
 'use strict';
 window.HousingQuality=(()=>{
  const criteria=[
@@ -44,7 +45,7 @@ window.HousingQuality=(()=>{
  return Object.freeze({criteria,weights,assess,enrich,compare});
 })();
 
-const DATA=JSON.parse(document.getElementById('housing-data').textContent);
+const DATA=await window.HousingSource.data;await window.PlanFavorites.ready;
 const $=id=>document.getElementById(id),fmt=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2});
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const PF=window.PlanFavorites;
@@ -84,3 +85,5 @@ PF.subscribe(()=>{render();if(dialog.open)showPhoto();});$('plan-favorites').onc
 $('close-photo').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{document.body.classList.remove('dialog-open');previousFocus?.focus();});
 $('previous-photo').onclick=()=>{if(gallery.index>0){gallery.index--;showPhoto();}};$('next-photo').onclick=()=>{if(gallery.index<gallery.h.plans.length-1){gallery.index++;showPhoto();}};
 document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowLeft')$('previous-photo').click();if(e.key==='ArrowRight')$('next-photo').click();});render();
+
+})().catch(error=>window.HousingSource.showError(error));

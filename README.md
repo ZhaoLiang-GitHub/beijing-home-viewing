@@ -53,6 +53,9 @@ python3 scripts/verify_alignment.py --source-dist /path/to/validated/dist
 
 ## 页面入口与推荐标准
 
-网站导航仅保留[地图](https://zhaoliang-github.github.io/beijing-home-viewing/)、[推荐](https://zhaoliang-github.github.io/beijing-home-viewing/ranking.html)、[收藏](https://zhaoliang-github.github.io/beijing-home-viewing/favorites.html)，Excel档案保留在数据目录，页面不再提供下载入口。收藏按原浏览器键保存，推荐页与地图可收藏的户型在独立收藏页汇总。
+网站导航仅保留[地图](https://zhaoliang-github.github.io/beijing-home-viewing/)、[推荐](https://zhaoliang-github.github.io/beijing-home-viewing/ranking.html)、[收藏](https://zhaoliang-github.github.io/beijing-home-viewing/favorites.html)，Excel档案保留在数据目录，页面不再提供下载入口。收藏由看房站点统一保存，GitHub展示页只读同步。
 
 推荐以居住品质60%、总价20%、位置15%、建筑面积5%比较。品质核验覆盖南北通透、全明、客厅与主卧朝南、次卧朝南比例、方正无斜墙、空间利用。未核项目明确标待核，不从广告标题猜测，不把未知算零分；只有全部核验完成才生成好房分。当前复用了3套已有明确短板的核图说明，其他房源仍待按新标准核验。测试命令：`node scripts/test_layout_quality.cjs`。
+
+
+收藏与房源数据以[看房站点](https://beijing-home-viewing-1205.zhaoliang-zl.chatgpt.site/)为唯一来源。本仓库及 GitHub Pages 仅供公开展示：打开页面时直接读取站点最新数据和收藏；收藏仅在站点由所有者管理，不使用 GitHub 浏览器的本地收藏。站点收藏每30秒自动刷新，切回页面时也会同步。

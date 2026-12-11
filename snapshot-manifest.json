@@ -7,7 +7,7 @@
   "floorplan_references": 202,
   "coverage_records": 13782,
   "files": {
-    "app.js": "7e59f56f4367fc03d843aafea83eb08bc844d698a5aeb3fa617c3d4a3eb0b295",
+    "app.js": "97404b9dc0f66c092e0b35f831e17b1934bb25c6b8b6c10a44aa96f69482404d",
     "assets/plans/01e26c6b4ef57d00fa5d.jpg": "01e26c6b4ef57d00fa5db855d69bbd29b151c670c0209cc0e8b2eb988a4397ef",
     "assets/plans/03ce3f341c8c845e674d.jpg": "03ce3f341c8c845e674db4b0f3feda5ddf1b0f96a682f61f0e158035adecff0d",
     "assets/plans/0512c2f283db38c6f7e0.jpg": "0512c2f283db38c6f7e01ed64df4fa8f9956b25abb3dca35afda015b82a8484b",
@@ -221,13 +221,14 @@
     "downloads/当前确认房源.xlsx": "d265411997f2456f7d9d949625dca145d1f9a43ec62726347cfa282a271f956d",
     "downloads/逐小区排查台账.csv": "7bc056bebbc0375701c314ddf07e7e7fc9c42ed24f25f24d49e2bd7fa52413ed",
     "downloads/首轮检索覆盖校验.json": "bd0eaee658aa2b43067a74cd680b4a44c33ebb92af886db6eb2f524aea2f42ac",
-    "favorites.html": "287a563bfdaa62ee045c5ada8ce90453d862edb5fe4216a8d2fbd539de6d0c23",
-    "index.html": "38e9ebd5556e6615c58a2b410bd817a98f5d12bad8efa1b5af7aad92c082a10b",
+    "favorites.html": "f529b9ace7e333089555747465a65f1f2093c7b3ef48a67c9d0d4474a8f0d8c4",
+    "housing-source.js": "2898e17500a8b27be21636cc039cadf2229a48bd7c9f1c5842cfce60ec9da251",
+    "index.html": "6f8b1f482f2c237fab164a45cb018a6f8bdbf3b4a8659827c7d88dc3ddf8770e",
     "metro-network.json": "9e517c94f659070c773e0c11287ae4b6519b3d59b5426ab5a87c9db461ba2b21",
-    "plan-favorites.js": "b5ddc866d8172ea037a46ec965fc57921e4868552e42a7c178ff2d65723cc95d",
+    "plan-favorites.js": "21023adc99838d544e7d024e4e491f01549ceca93c7fc85b2108c3520affd63b",
     "ranking.css": "286a3749925b0089dcd823dae56ef362840a4f26c06fc64fe94f2ba23be7b008",
-    "ranking.html": "f25d86172b3be39a834f628b8606f87a401c22ef50b7258e40b5f9559e49698d",
-    "ranking.js": "66cf4bce22d2a98f05965151b46494692c34d634edd8b70550b8443961f33941",
+    "ranking.html": "eb59ac0c527852131f6c22a5d84e829851ceb7bf38895ce9892a38a52e39ab24",
+    "ranking.js": "c5a38c547034293101f88fd6fd97da9aedacd3e8534b026b15df1241f19e2e19",
     "styles.css": "06b5c4d5cc86c8279702c7e027b97c33c738c93c53c1204c6772bb59d9529db7"
   }
 }
