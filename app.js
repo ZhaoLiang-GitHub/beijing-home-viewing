@@ -22,7 +22,6 @@ function listing(h,c){
  const img=el('img');const preview=state.planFavoritesOnly?h.plans.find(path=>PF.has(h,path))||h.plans[0]:h.plans[0];img.src=preview;img.alt=`${c.name} ${h.layout} 户型图`;img.loading='lazy';img.width=175;img.height=170;im.append(img,el('span',`${h.plans.length}张 · 点击放大`,'image-count'));im.onclick=()=>openGallery(h,c,h.plans.indexOf(preview));const previewBox=el('div',undefined,'plan-preview');previewBox.append(im,PF.bind(el('button'),h,preview));
  const info=el('div',undefined,'listing-info');const price=el('div',`${fmt(h.price)}万`,'price');if(h.price<350)price.append(el('small','低于350万备选'));info.append(price,el('p',`${h.layout} · ${fmt(h.area)}㎡`,'layout'),el('div',`单价 ${fmt(h.unit)} 元/㎡`,'unit'));
  const foot=el('div',undefined,'listing-foot'),link=el('a','原挂牌');link.href=h.url;link.target='_blank';link.rel='noopener noreferrer';foot.append(link,el('span',`${h.source} · ${h.checked.slice(0,10)}`));info.append(foot);
- const rating=el('details',undefined,'score-review');rating.append(el('summary',`综合 ${fmt(h.score)}分 · 房源总排名${h.rank}`),el('p',`价格 ${fmt(h.scores.price)} · 位置 ${fmt(h.scores.location)} · 面积 ${fmt(h.scores.area)} · 户型 ${fmt(h.scores.layout)}（各项满分100）`),el('p',`入口步行＋地铁到西二旗参考约${fmt(h.commuteMinutes)}分钟。`));info.append(rating);
  const review=el('details',undefined,'review');review.append(el('summary','核图说明与房源编号'),el('p',h.review),el('p',`房源编号：${h.id}`));info.append(review);row.append(previewBox,info);return row;
 }
 function community(c){
@@ -30,13 +29,13 @@ function community(c){
  const head=el('div',undefined,'community-head'),heading=el('div');heading.append(el('h4',c.name),el('div',`${c.district} · ${c.station}站`,'community-sub'));
  const fav=el('button',favorites.has(c.id)?'已收藏小区':'收藏小区','favorite');fav.type='button';fav.setAttribute('aria-pressed',String(favorites.has(c.id)));fav.setAttribute('aria-label',`收藏${c.name}`);fav.onclick=()=>{favorites.has(c.id)?favorites.delete(c.id):favorites.add(c.id);storeFavorites();render();};head.append(heading,fav);
  const meta=el('div',undefined,'community-meta');meta.append(el('span',`入口步行 ${fmt(c.walk)}米`,'tag'),el('span',`已核符合 ${c.confirmedCount}套`,'tag neutral'));if(c.metroMinutes)meta.append(el('span',`地铁到西二旗约${c.metroMinutes}分`,'tag neutral'));
- meta.append(el('span',`本次筛选最高综合 ${fmt(Math.max(...c.houses.map(h=>h.score)))}分`,'tag score-tag'));
+
  card.append(head,meta);const show=expanded.has(c.id)?c.houses:c.houses.slice(0,2);show.forEach(h=>card.append(listing(h,c)));
  if(c.houses.length>2){const more=el('button',expanded.has(c.id)?'收起房源':`查看本小区全部${c.houses.length}套`,'show-more');more.onclick=()=>{expanded.has(c.id)?expanded.delete(c.id):expanded.add(c.id);render();};card.append(more);}return card;
 }
 function render(){
  currentGroups=filtered();state.page=Math.max(0,Math.min(state.page,Math.ceil(currentGroups.length/PAGE_SIZE)-1));const houses=currentGroups.reduce((s,c)=>s+c.houses.length,0);$('result-count').textContent=`${currentGroups.length}个小区 · ${houses}套房源`;
- $('community-list').replaceChildren(...currentGroups.slice(state.page*PAGE_SIZE,(state.page+1)*PAGE_SIZE).map(community));$('empty').hidden=!!currentGroups.length;$('previous').disabled=state.page===0;$('next').disabled=(state.page+1)*PAGE_SIZE>=currentGroups.length;$('page-info').textContent=currentGroups.length?`第${state.page+1} / ${Math.ceil(currentGroups.length/PAGE_SIZE)}页`:'';
+ $('results').hidden=!state.selected;$('community-list').replaceChildren(...currentGroups.slice(state.page*PAGE_SIZE,(state.page+1)*PAGE_SIZE).map(community));$('empty').hidden=!!currentGroups.length;$('previous').disabled=state.page===0;$('next').disabled=(state.page+1)*PAGE_SIZE>=currentGroups.length;$('page-info').textContent=currentGroups.length?`第${state.page+1} / ${Math.ceil(currentGroups.length/PAGE_SIZE)}页`:'';
  $('favorites').setAttribute('aria-pressed',String(state.favoritesOnly));PF.updateFilter($('plan-favorites'),DATA,state.planFavoritesOnly);if(map&&!$('map-panel').hidden)updateMap(false);
 }
 function reset(){['query','station','bedrooms'].forEach(id=>$(id).value='');$('budget').value='400';$('sort').value='composite';state.page=0;state.selected='';state.favoritesOnly=false;state.planFavoritesOnly=false;render();}
@@ -82,20 +81,14 @@ function updateMap(fit){
  $('map-count').textContent=`地图显示 ${fmt(items.length)}条小区记录（其中${items.filter(c=>c.status==='confirmed').length}个有确认房源） · 其余颜色仅表示排查状态`;
  if(fit&&bounds.length){bounds.push(DATA.destination.wgs.slice().reverse());map.fitBounds(bounds,{padding:[30,30],maxZoom:15});}
 }
-function renderCoverage(){
- if(!coverage)return;const q=$('coverage-query').value.trim().toLowerCase(),status=$('coverage-status').value;
- const rows=coverage.items.filter(c=>(!q||[c.name,c.station,c.district].some(t=>t.toLowerCase().includes(q)))&&(!status||c.status===status));coveragePage=Math.min(coveragePage,Math.max(0,Math.ceil(rows.length/40)-1));
- $('coverage-rows').replaceChildren(...rows.slice(coveragePage*40,(coveragePage+1)*40).map(c=>{const tr=el('tr');for(const v of [c.name,c.station,c.walk?fmt(c.walk)+'米':'待核',c.statusLabel])tr.append(el('td',v));const td=el('td'),go=el('button','地图定位');go.onclick=()=>{if(!c.wgs)return;$('map-panel').hidden=false;$('map-toggle').setAttribute('aria-expanded','true');$('map-toggle').textContent='收起地图';initMap();map.invalidateSize();$('map-scope').value='all';$('map-query').value='';updateMap(false);map.setView(c.wgs.slice().reverse(),15);L.popup().setLatLng(c.wgs.slice().reverse()).setContent(coveragePopup(c)).openOn(map);$('map-panel').scrollIntoView({behavior:'smooth'});};go.disabled=!c.wgs;td.append(go);tr.append(td);return tr;}));$('coverage-page').textContent=`${fmt(rows.length)}条 · 第${coveragePage+1}/${Math.max(1,Math.ceil(rows.length/40))}页`;$('coverage-prev').disabled=coveragePage===0;$('coverage-next').disabled=(coveragePage+1)*40>=rows.length;
-}
 async function loadMapData(){
  const results=await Promise.allSettled([fetch('community-coverage.json').then(r=>{if(!r.ok)throw Error('coverage');return r.json();}),fetch('metro-network.json').then(r=>{if(!r.ok)throw Error('metro');return r.json();})]);
- if(results[0].status==='fulfilled'){coverage=results[0].value;const s=coverage.summary;$('coverage-summary').textContent=`目标${fmt(s.target_records)}条小区记录 · 步行初筛达标${fmt(s.walking_passed)}条（入口已核${fmt(s.walking_passed_entrance_verified)}条） · 已有资料${s.communities_with_matched_sources}个 · 已确认${s.confirmed_communities}个小区/${s.confirmed_listings}套 · 已执行逐小区搜索${s.community_search_attempted}个 · 全部房源核验闭环${s.community_review_closed}个。`;renderCoverage();updateMap(false);}else{$('coverage-summary').textContent='排查地图资料读取失败，请下载全量Excel。';}
+ if(results[0].status==='fulfilled'){coverage=results[0].value;updateMap(false);}else{$('map-count').textContent='小区地图资料读取失败，请刷新页面。';}
  if(results[1].status==='fulfilled'){metro=results[1].value;drawMetro();}else{$('metro-date').textContent='地铁资料读取失败，请刷新页面。';}
 }
 $('map-toggle').onclick=()=>{const open=$('map-panel').hidden;$('map-panel').hidden=!open;$('map-toggle').setAttribute('aria-expanded',String(open));$('map-toggle').textContent=open?'收起地图':'查看地图';if(open){initMap();map?.invalidateSize();}};
 $('fit-map').onclick=()=>updateMap(true);$('map-find').onclick=()=>updateMap(true);$('map-scope').onchange=()=>updateMap(false);$('map-query').addEventListener('search',()=>updateMap(true));$('map-query').addEventListener('keydown',e=>{if(e.key==='Enter')updateMap(true);});
 $('metro-visible').onchange=()=>{if(!map)return;$('metro-visible').checked?metroLayer.addTo(map):metroLayer.remove();};
-for(const id of ['coverage-query','coverage-status'])$(id).addEventListener(id==='coverage-query'?'input':'change',()=>{coveragePage=0;renderCoverage();});$('coverage-prev').onclick=()=>{coveragePage--;renderCoverage();};$('coverage-next').onclick=()=>{coveragePage++;renderCoverage();};
 for(const id of ['query','station','bedrooms','budget','sort'])$(id).addEventListener(id==='query'?'input':'change',()=>{state.page=0;state.selected='';render();});
 PF.subscribe(()=>{render();if(dialog.open)showGallery();});$('plan-favorites').onclick=()=>{state.planFavoritesOnly=!state.planFavoritesOnly;state.page=0;state.selected='';render();};
 $('reset').onclick=reset;$('empty-reset').onclick=reset;$('favorites').onclick=()=>{state.favoritesOnly=!state.favoritesOnly;state.page=0;state.selected='';render();};$('previous').onclick=()=>{state.page--;render();$('results').scrollIntoView({behavior:'smooth'});};$('next').onclick=()=>{state.page++;render();$('results').scrollIntoView({behavior:'smooth'});};

@@ -49,3 +49,10 @@ python3 scripts/verify_alignment.py --source-dist /path/to/validated/dist
 ```
 
 默认逐文件核对全部本地快照，并在线核对页面数据、结构化数据及应用脚本/样式。加 `--full` 会额外下载并核对全部图片和表格；一般仅首次发布或资产有变化时使用，避免每批重复下载大表。脚本返回不一致时应先修复再报告同步完成。
+
+
+## 页面入口与推荐标准
+
+网站导航仅保留[地图](https://zhaoliang-github.github.io/beijing-home-viewing/)、[推荐](https://zhaoliang-github.github.io/beijing-home-viewing/ranking.html)、[收藏](https://zhaoliang-github.github.io/beijing-home-viewing/favorites.html)，Excel档案保留在数据目录，页面不再提供下载入口。收藏按原浏览器键保存，推荐页与地图可收藏的户型在独立收藏页汇总。
+
+推荐以居住品质60%、总价20%、位置15%、建筑面积5%比较。品质核验覆盖南北通透、全明、客厅与主卧朝南、次卧朝南比例、方正无斜墙、空间利用。未核项目明确标待核，不从广告标题猜测，不把未知算零分；只有全部核验完成才生成好房分。当前复用了3套已有明确短板的核图说明，其他房源仍待按新标准核验。测试命令：`node scripts/test_layout_quality.cjs`。
