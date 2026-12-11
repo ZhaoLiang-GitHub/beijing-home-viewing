@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-12 04:54:22",
+  "updated": "2026-12-12 05:25:31",
   "communities": [
     {
       "id": "amap:B000A87QYC",
@@ -5370,337 +5370,6 @@
       "rank": 3
     },
     {
-      "id": "amap:B0FFGCVZTE",
-      "name": "北街家园八区",
-      "district": "昌平",
-      "station": "沙河高教园",
-      "walk": 2326,
-      "metroMinutes": "25",
-      "confirmedCount": 4,
-      "gcj": [
-        116.259521,
-        40.165022
-      ],
-      "wgs": [
-        116.2534598,
-        40.1637888
-      ],
-      "stationWgs": [
-        116.2743891,
-        40.163417
-      ],
-      "houses": [
-        {
-          "id": "fang:3_487009305",
-          "price": 325.0,
-          "unit": 26241.0,
-          "area": 123.85,
-          "layout": "三居室",
-          "plans": [
-            "assets/plans/7f1c11a4473d4ef908ed.jpg"
-          ],
-          "url": "https://esf.fang.com/chushou/3_487009305.htm",
-          "source": "房天下公开网页",
-          "checked": "2026-12-12T03:04:24+08:00",
-          "review": "来源：房天下公开网页。北街家园八区唯一实体B0FFGCVZTE，已存正式2326米沙河高教园A2西口，适用该站2500米；步行31.0与站间估25分钟分列，不称门到西二旗50分钟，不套整体/其他区较短入口、不新算地图。完整325.0万/123.85平方米、高15，明确报价12-12与发布07-17分列；本套实际图及全部成功实拍已核，三独立卧室[24.3, 9.9, 9.3]，不是广告室数判断。两规范实际图/卫数/厨卫布局和固定实拍不同，旧确认无本八区，去重通过；社区共图不当同套依据。十一室内+三社区+实际图15槽全成功实看；实际图文件北侧上沿裁切，但两次卧标签9.9/9.3和独立房门、主卧24.3及三卧实拍可核基本卧室资格；裁切部分和指北未看见，不补造或声称完整图。客卫4.0图示无外窗，另一卫实拍可见外窗不称双暗卫、主体折进，朝向/效率/南向展开待核，不生成完整品质分。",
-          "title": "北师大旁 精装南北三居室 高层视野开阔 满五 价钱可谈",
-          "score": 55.17,
-          "rank": 65,
-          "scores": {
-            "price": 37.5,
-            "location": 28.0,
-            "area": 82.06,
-            "layout": 100.0
-          },
-          "commuteMinutes": 56.0,
-          "layoutQuality": {
-            "checks": {
-              "ventilation": {
-                "value": null,
-                "note": "北侧上沿与指北在实际图文件中裁切；不以广告南北通透代替通风核验。",
-                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
-              },
-              "allBright": {
-                "value": false,
-                "note": "客卫4.0平方米图示无外窗；另一卫生间实拍可见外窗，不称双暗卫。",
-                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
-              },
-              "livingSouth": {
-                "value": null,
-                "note": "客厅19.7连接阳台10.2，但指北标识缺失，不推南向。",
-                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
-              },
-              "masterSouth": {
-                "value": null,
-                "note": "主卧24.3下侧有窗，指北缺失，南向待核。",
-                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
-              },
-              "secondarySouth": {
-                "value": null,
-                "note": "两次卧9.9/9.3均有独立门，三卧实拍可核；图上沿和指北裁切，次卧朝南比例未知。",
-                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
-              },
-              "regularShape": {
-                "value": false,
-                "note": "可见主体左右多级折进且纵向偏长，非完整长方形；未见斜墙，北侧上沿仍未完整显示。",
-                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
-              },
-              "efficient": {
-                "value": null,
-                "note": "玄关3.8/餐厅10.1兼通行及储物2.7可见，实际套内使用率与完整北端未核，不按面积大给通过。",
-                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
-              },
-              "frontage": {
-                "value": null,
-                "note": "实际图顶部及指北缺失，南向面宽和进深关系未核，不加通过分。",
-                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
-              }
-            },
-            "checked_at": "2026-12-12T03:05:19+08:00",
-            "criteria_version": 2,
-            "method": "219本套实际图与全部成功实拍已核；三独立卧室满足基础条件，品质短板/未知分列，不生成完整最终分。",
-            "actual_plan_path": "assets/plans/7f1c11a4473d4ef908ed.jpg",
-            "actual_plan_sha256": "7f1c11a4473d4ef908ed5be6bcadbdd5b142691be56b78268bf22bda5ff7e48f",
-            "source_url": "https://esf.fang.com/chushou/3_487009305.htm",
-            "source_ref": "turn8144view0",
-            "floorplan_top_cropped": true
-          }
-        },
-        {
-          "id": "fang:3_486895411",
-          "price": 310.0,
-          "unit": 26555.0,
-          "area": 116.74,
-          "layout": "三居室",
-          "plans": [
-            "assets/plans/2331efb7e91d65ec99bc.jpg"
-          ],
-          "url": "https://esf.fang.com/chushou/3_486895411.htm",
-          "source": "房天下公开网页",
-          "checked": "2026-12-12T03:04:24+08:00",
-          "review": "来源：房天下公开网页。北街家园八区唯一实体B0FFGCVZTE，已存正式2326米沙河高教园A2西口，适用该站2500米；步行31.0与站间估25分钟分列，不称门到西二旗50分钟，不套整体/其他区较短入口、不新算地图。完整310.0万/116.74平方米、高15，明确报价12-12与发布07-17分列；本套实际图及全部成功实拍已核，三独立卧室[10.8, 9.5, 8.0]，不是广告室数判断。两规范实际图/卫数/厨卫布局和固定实拍不同，旧确认无本八区，去重通过；社区共图不当同套依据。七室内+三社区+实际图11槽全成功实看；厨房5.4与北侧卫生间4.6有外窗，客厅南窗、主卧A朝西、两次卧朝北，主体大凹角及深条，品质短板与效率/南向面宽未完全核明保留，不生成最终分。",
-          "title": "沙河 北街家园八区 南北通透三居室 精装修 可拎包入住",
-          "score": 55.44,
-          "rank": 62,
-          "scores": {
-            "price": 45.0,
-            "location": 28.0,
-            "area": 74.16,
-            "layout": 100.0
-          },
-          "commuteMinutes": 56.0,
-          "layoutQuality": {
-            "checks": {
-              "ventilation": {
-                "value": true,
-                "note": "指北向上，南侧客厅外窗/阳台与北侧两卧外窗可形成经客厅和门厅的通风路径，房门开启条件下。",
-                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
-              },
-              "allBright": {
-                "value": true,
-                "note": "实际图三卧、厨房5.4、北卫4.6均有外窗，客厅南窗；厨卫实拍可见外窗，与图一致。",
-                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
-              },
-              "livingSouth": {
-                "value": true,
-                "note": "指北向上，客厅38.5平方米下边为南向外窗，实际客厅照片对应。",
-                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
-              },
-              "masterSouth": {
-                "value": false,
-                "note": "最大卧室A10.8平方米主要开窗朝西，南侧为通往过道的门，非主卧朝南。",
-                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
-              },
-              "secondarySouth": {
-                "value": 0,
-                "note": "次卧B9.5/C8.0均在北侧朝北开窗，朝南次卧比例0/2。",
-                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
-              },
-              "regularShape": {
-                "value": false,
-                "note": "主体西侧有大幅凹口，入口和过道折转，明显非标准长方形；未见斜墙。",
-                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
-              },
-              "efficient": {
-                "value": null,
-                "note": "过道6.8及北侧门厅与客厅兼通行可见，实际套内使用率/无效走道比例未核，不因客厅38.5或建筑面积大就给通过。",
-                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
-              },
-              "frontage": {
-                "value": null,
-                "note": "南向横展包含错位阳台/客厅，主体纵深长；边界及南向有效面宽口径未完整量核，不给通过分。",
-                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
-              }
-            },
-            "checked_at": "2026-12-12T03:05:19+08:00",
-            "criteria_version": 2,
-            "method": "219本套实际图与全部成功实拍已核；三独立卧室满足基础条件，品质短板/未知分列，不生成完整最终分。",
-            "actual_plan_path": "assets/plans/2331efb7e91d65ec99bc.jpg",
-            "actual_plan_sha256": "2331efb7e91d65ec99bc6b4726eb241af471ee4af9cd11e4868add94ea77aec3",
-            "source_url": "https://esf.fang.com/chushou/3_486895411.htm",
-            "source_ref": "turn8148view0",
-            "floorplan_top_cropped": false
-          }
-        },
-        {
-          "id": "fang:3_511325337",
-          "price": 265.0,
-          "unit": 29602.0,
-          "area": 89.52,
-          "layout": "2室1厅1卫+书房",
-          "plans": [
-            "assets/plans/b89b5196c42f4809768c.jpg"
-          ],
-          "url": "https://m.fang.com/esf/bj/3_511325337.html?source_page=13",
-          "source": "房天下公开网页",
-          "checked": "2026-12-12T04:53:22+08:00",
-          "review": "来源：房天下公开网页。265万89.52㎡高层/15，实际两独立卧室10.3/13.9㎡，另独立有门窗书房5.8㎡，本套8室内+实际图9槽全部实看；客厅狭长，第三个房间按书房，不凭广告称原生三居。原移动详情Crawled today，完整总价/精确面积/楼层已取得；发布2026-08-04与本轮报价观察日分列，不伪造平台报价日期。所属与门址均明确北街家园八区，只用已核正式2326米沙河高教园A2（限2500），步行31分钟与地铁站间约25分钟分列，不宣称门到公司25分钟。实体唯一对齐、与已有两套确认及本批另一套实际图/装修/家具不相同，通过基础条件；旧265/整数90待核广告不另计确认也不重开其冷却源。两张实际图均上沿裁切无指北，南北通透/朝南及南向面宽不能凭广告补齐；结构凹口、未知品质保留，不生成最终好房分。",
-          "title": "北街家园八区 2室1厅 89.52平",
-          "score": 53.13,
-          "rank": 82,
-          "scores": {
-            "price": 67.5,
-            "location": 28.0,
-            "area": 43.91,
-            "layout": 90.0
-          },
-          "commuteMinutes": 56.0,
-          "layoutQuality": {
-            "checks": {
-              "ventilation": {
-                "value": null,
-                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
-                "plan": "assets/plans/b89b5196c42f4809768c.jpg"
-              },
-              "livingSouth": {
-                "value": null,
-                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
-                "plan": "assets/plans/b89b5196c42f4809768c.jpg"
-              },
-              "masterSouth": {
-                "value": null,
-                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
-                "plan": "assets/plans/b89b5196c42f4809768c.jpg"
-              },
-              "secondarySouth": {
-                "value": null,
-                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
-                "plan": "assets/plans/b89b5196c42f4809768c.jpg"
-              },
-              "allBright": {
-                "value": true,
-                "note": "实际图卧室A10.3上窗、卧室B13.9外侧阳台门窗（实拍卧室/阳台窗对应）、书房5.8上窗、厨房9.8上窗、卫生间4.8西外窗均可见；只确认采光开窗，不据此推方位或南北通透。",
-                "plan": "assets/plans/b89b5196c42f4809768c.jpg"
-              },
-              "regularShape": {
-                "value": false,
-                "note": "主体多处凹口：上部厨/书房或卧室、腰部过道和下部主卧向侧边错位突出，非标准长方形；未见斜墙。",
-                "plan": "assets/plans/b89b5196c42f4809768c.jpg"
-              },
-              "efficient": {
-                "value": null,
-                "note": "客厅兼入户及卧室通行、厨卫与卧室错位；未完整核算有效使用面积和无效动线比例，不因建筑面积或书房数量给高效分。",
-                "plan": "assets/plans/b89b5196c42f4809768c.jpg"
-              },
-              "frontage": {
-                "value": null,
-                "note": "图上沿指北缺失且底部阳台被裁，无法独立确定南向有效面宽及完整进深；不以横向总尺寸当南向面宽。",
-                "plan": "assets/plans/b89b5196c42f4809768c.jpg"
-              }
-            },
-            "checked_at": "2026-12-12T04:53:09+08:00",
-            "criteria_version": 2,
-            "method": "265万89.52㎡高层/15，实际两独立卧室10.3/13.9㎡，另独立有门窗书房5.8㎡，本套8室内+实际图9槽全部实看；客厅狭长，第三个房间按书房，不凭广告称原生三居。原移动详情Crawled today，完整总价/精确面积/楼层已取得；发布2026-08-04与本轮报价观察日分列，不伪造平台报价日期。所属与门址均明确北街家园八区，只用已核正式2326米沙河高教园A2（限2500），步行31分钟与地铁站间约25分钟分列，不宣称门到公司25分钟。实体唯一对齐、与已有两套确认及本批另一套实际图/装修/家具不相同，通过基础条件；旧265/整数90待核广告不另计确认也不重开其冷却源。两张实际图均上沿裁切无指北，南北通透/朝南及南向面宽不能凭广告补齐；结构凹口、未知品质保留，不生成最终好房分。",
-            "actual_plan_path": "assets/plans/b89b5196c42f4809768c.jpg",
-            "actual_plan_sha256": "b89b5196c42f4809768c3248d516b6bf08cc00e7d36b317ae9df58f3f0a79f55",
-            "source_url": "https://m.fang.com/esf/bj/3_511325337.html?source_page=13",
-            "source_ref": "turn8266view0",
-            "floorplan_top_cropped": true,
-            "orientation_unverified": true
-          }
-        },
-        {
-          "id": "fang:3_511324784",
-          "price": 322.0,
-          "unit": 37161.0,
-          "area": 86.65,
-          "layout": "2室1厅1卫",
-          "plans": [
-            "assets/plans/8287817b5d4fa9fd1e4a.jpg"
-          ],
-          "url": "https://m.fang.com/esf/bj/3_511324784.html?source_page=13",
-          "source": "房天下公开网页",
-          "checked": "2026-12-12T04:53:22+08:00",
-          "review": "来源：房天下公开网页。322万86.65㎡底层/18，实际两独立卧室9.3/15.9㎡，本套5室内+实际图6槽全部实看；卫生间4.4㎡无外窗、实拍浴室未见对外窗，暗卫明确保留。原移动详情Crawled today，完整总价/精确面积/楼层已取得；发布2026-08-04与本轮报价观察日分列，不伪造平台报价日期。所属与门址均明确北街家园八区，只用已核正式2326米沙河高教园A2（限2500），步行31分钟与地铁站间约25分钟分列，不宣称门到公司25分钟。实体唯一对齐、与已有两套确认及本批另一套实际图/装修/家具不相同，通过基础条件；旧265/整数90待核广告不另计确认也不重开其冷却源。两张实际图均上沿裁切无指北，南北通透/朝南及南向面宽不能凭广告补齐；结构凹口、未知品质保留，不生成最终好房分。",
-          "title": "昌平北街家园(八区)装修客厅朝南落地窗",
-          "score": 42.28,
-          "rank": 147,
-          "scores": {
-            "price": 39.0,
-            "location": 28.0,
-            "area": 40.72,
-            "layout": 80.0
-          },
-          "commuteMinutes": 56.0,
-          "layoutQuality": {
-            "checks": {
-              "ventilation": {
-                "value": null,
-                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
-                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
-              },
-              "livingSouth": {
-                "value": null,
-                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
-                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
-              },
-              "masterSouth": {
-                "value": null,
-                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
-                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
-              },
-              "secondarySouth": {
-                "value": null,
-                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
-                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
-              },
-              "allBright": {
-                "value": false,
-                "note": "本套图卫生间4.4㎡外侧西墙为实体墙无窗，浴室实拍未见对外窗；厨房5.7外窗不能代替暗卫。",
-                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
-              },
-              "regularShape": {
-                "value": false,
-                "note": "主体多处凹口：上部厨/书房或卧室、腰部过道和下部主卧向侧边错位突出，非标准长方形；未见斜墙。",
-                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
-              },
-              "efficient": {
-                "value": null,
-                "note": "客厅兼入户及卧室通行、厨卫与卧室错位；未完整核算有效使用面积和无效动线比例，不因建筑面积或书房数量给高效分。",
-                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
-              },
-              "frontage": {
-                "value": null,
-                "note": "图上沿指北缺失且底部阳台被裁，无法独立确定南向有效面宽及完整进深；不以横向总尺寸当南向面宽。",
-                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
-              }
-            },
-            "checked_at": "2026-12-12T04:53:09+08:00",
-            "criteria_version": 2,
-            "method": "322万86.65㎡底层/18，实际两独立卧室9.3/15.9㎡，本套5室内+实际图6槽全部实看；卫生间4.4㎡无外窗、实拍浴室未见对外窗，暗卫明确保留。原移动详情Crawled today，完整总价/精确面积/楼层已取得；发布2026-08-04与本轮报价观察日分列，不伪造平台报价日期。所属与门址均明确北街家园八区，只用已核正式2326米沙河高教园A2（限2500），步行31分钟与地铁站间约25分钟分列，不宣称门到公司25分钟。实体唯一对齐、与已有两套确认及本批另一套实际图/装修/家具不相同，通过基础条件；旧265/整数90待核广告不另计确认也不重开其冷却源。两张实际图均上沿裁切无指北，南北通透/朝南及南向面宽不能凭广告补齐；结构凹口、未知品质保留，不生成最终好房分。",
-            "actual_plan_path": "assets/plans/8287817b5d4fa9fd1e4a.jpg",
-            "actual_plan_sha256": "8287817b5d4fa9fd1e4a0b45ba02b55f645260a58a9e9c49bdbbe03759f877ee",
-            "source_url": "https://m.fang.com/esf/bj/3_511324784.html?source_page=13",
-            "source_ref": "turn8264view0",
-            "floorplan_top_cropped": true,
-            "orientation_unverified": true
-          }
-        }
-      ],
-      "score": 55.44,
-      "rank": 37
-    },
-    {
       "id": "amap:B0FFKHAPTY",
       "name": "TBD住总万科天地安居路7号院",
       "district": "昌平",
@@ -7250,6 +6919,344 @@
       ],
       "score": 35.4,
       "rank": 102
+    },
+    {
+      "id": "amap:B0FFGCVZTE",
+      "name": "北街家园八区",
+      "district": "昌平",
+      "station": "沙河高教园",
+      "walk": 2326,
+      "metroMinutes": "25",
+      "confirmedCount": 4,
+      "gcj": [
+        116.259521,
+        40.165022
+      ],
+      "wgs": [
+        116.2534598,
+        40.1637888
+      ],
+      "stationWgs": [
+        116.2743891,
+        40.163417
+      ],
+      "houses": [
+        {
+          "id": "fang:3_487009305",
+          "price": 325.0,
+          "unit": 26241.0,
+          "area": 123.85,
+          "layout": "三居室",
+          "plans": [
+            "assets/plans/7f1c11a4473d4ef908ed.jpg"
+          ],
+          "url": "https://esf.fang.com/chushou/3_487009305.htm",
+          "source": "房天下公开网页",
+          "checked": "2026-12-12T03:04:24+08:00",
+          "review": "来源：房天下公开网页。北街家园八区唯一实体B0FFGCVZTE，已存正式2326米沙河高教园A2西口，适用该站2500米；步行31.0与站间估25分钟分列，不称门到西二旗50分钟，不套整体/其他区较短入口、不新算地图。完整325.0万/123.85平方米、高15，明确报价12-12与发布07-17分列；本套实际图及全部成功实拍已核，三独立卧室[24.3, 9.9, 9.3]，不是广告室数判断。两规范实际图/卫数/厨卫布局和固定实拍不同，旧确认无本八区，去重通过；社区共图不当同套依据。十一室内+三社区+实际图15槽全成功实看；实际图文件北侧上沿裁切，但两次卧标签9.9/9.3和独立房门、主卧24.3及三卧实拍可核基本卧室资格；裁切部分和指北未看见，不补造或声称完整图。客卫4.0图示无外窗，另一卫实拍可见外窗不称双暗卫、主体折进，朝向/效率/南向展开待核，不生成完整品质分。",
+          "title": "北师大旁 精装南北三居室 高层视野开阔 满五 价钱可谈",
+          "score": 55.17,
+          "rank": 65,
+          "scores": {
+            "price": 37.5,
+            "location": 28.0,
+            "area": 82.06,
+            "layout": 100.0
+          },
+          "commuteMinutes": 56.0,
+          "layoutQuality": {
+            "checks": {
+              "ventilation": {
+                "value": null,
+                "note": "北侧上沿与指北在实际图文件中裁切；不以广告南北通透代替通风核验。",
+                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
+              },
+              "allBright": {
+                "value": false,
+                "note": "客卫4.0平方米图示无外窗；另一卫生间实拍可见外窗，不称双暗卫。",
+                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
+              },
+              "livingSouth": {
+                "value": null,
+                "note": "客厅19.7连接阳台10.2，但指北标识缺失，不推南向。",
+                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
+              },
+              "masterSouth": {
+                "value": null,
+                "note": "主卧24.3下侧有窗，指北缺失，南向待核。",
+                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
+              },
+              "secondarySouth": {
+                "value": null,
+                "note": "两次卧9.9/9.3均有独立门，三卧实拍可核；图上沿和指北裁切，次卧朝南比例未知。",
+                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
+              },
+              "regularShape": {
+                "value": false,
+                "note": "可见主体左右多级折进且纵向偏长，非完整长方形；未见斜墙，北侧上沿仍未完整显示。",
+                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
+              },
+              "efficient": {
+                "value": null,
+                "note": "玄关3.8/餐厅10.1兼通行及储物2.7可见，实际套内使用率与完整北端未核，不按面积大给通过。",
+                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
+              },
+              "frontage": {
+                "value": null,
+                "note": "实际图顶部及指北缺失，南向面宽和进深关系未核，不加通过分。",
+                "plan": "assets/plans/7f1c11a4473d4ef908ed.jpg"
+              }
+            },
+            "checked_at": "2026-12-12T03:05:19+08:00",
+            "criteria_version": 2,
+            "method": "219本套实际图与全部成功实拍已核；三独立卧室满足基础条件，品质短板/未知分列，不生成完整最终分。",
+            "actual_plan_path": "assets/plans/7f1c11a4473d4ef908ed.jpg",
+            "actual_plan_sha256": "7f1c11a4473d4ef908ed5be6bcadbdd5b142691be56b78268bf22bda5ff7e48f",
+            "source_url": "https://esf.fang.com/chushou/3_487009305.htm",
+            "source_ref": "turn8144view0",
+            "floorplan_top_cropped": true
+          }
+        },
+        {
+          "id": "fang:3_486895411",
+          "price": 310.0,
+          "unit": 26555.0,
+          "area": 116.74,
+          "layout": "三居室",
+          "plans": [
+            "assets/plans/2331efb7e91d65ec99bc.jpg"
+          ],
+          "url": "https://esf.fang.com/chushou/3_486895411.htm",
+          "source": "房天下公开网页",
+          "checked": "2026-12-12T03:04:24+08:00",
+          "review": "来源：房天下公开网页。北街家园八区唯一实体B0FFGCVZTE，已存正式2326米沙河高教园A2西口，适用该站2500米；步行31.0与站间估25分钟分列，不称门到西二旗50分钟，不套整体/其他区较短入口、不新算地图。完整310.0万/116.74平方米、高15，明确报价12-12与发布07-17分列；本套实际图及全部成功实拍已核，三独立卧室[10.8, 9.5, 8.0]，不是广告室数判断。两规范实际图/卫数/厨卫布局和固定实拍不同，旧确认无本八区，去重通过；社区共图不当同套依据。七室内+三社区+实际图11槽全成功实看；厨房5.4与北侧卫生间4.6有外窗，客厅南窗、主卧A朝西、两次卧朝北，主体大凹角及深条，品质短板与效率/南向面宽未完全核明保留，不生成最终分。",
+          "title": "沙河 北街家园八区 南北通透三居室 精装修 可拎包入住",
+          "score": 55.44,
+          "rank": 62,
+          "scores": {
+            "price": 45.0,
+            "location": 28.0,
+            "area": 74.16,
+            "layout": 100.0
+          },
+          "commuteMinutes": 56.0,
+          "layoutQuality": {
+            "checks": {
+              "ventilation": {
+                "value": true,
+                "note": "指北向上，南侧客厅外窗/阳台与北侧两卧外窗可形成经客厅和门厅的通风路径，房门开启条件下。",
+                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
+              },
+              "allBright": {
+                "value": true,
+                "note": "实际图三卧、厨房5.4、北卫4.6均有外窗，客厅南窗；厨卫实拍可见外窗，与图一致。",
+                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "指北向上，客厅38.5平方米下边为南向外窗，实际客厅照片对应。",
+                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
+              },
+              "masterSouth": {
+                "value": false,
+                "note": "最大卧室A10.8平方米主要开窗朝西，南侧为通往过道的门，非主卧朝南。",
+                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "次卧B9.5/C8.0均在北侧朝北开窗，朝南次卧比例0/2。",
+                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
+              },
+              "regularShape": {
+                "value": false,
+                "note": "主体西侧有大幅凹口，入口和过道折转，明显非标准长方形；未见斜墙。",
+                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
+              },
+              "efficient": {
+                "value": null,
+                "note": "过道6.8及北侧门厅与客厅兼通行可见，实际套内使用率/无效走道比例未核，不因客厅38.5或建筑面积大就给通过。",
+                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
+              },
+              "frontage": {
+                "value": null,
+                "note": "南向横展包含错位阳台/客厅，主体纵深长；边界及南向有效面宽口径未完整量核，不给通过分。",
+                "plan": "assets/plans/2331efb7e91d65ec99bc.jpg"
+              }
+            },
+            "checked_at": "2026-12-12T03:05:19+08:00",
+            "criteria_version": 2,
+            "method": "219本套实际图与全部成功实拍已核；三独立卧室满足基础条件，品质短板/未知分列，不生成完整最终分。",
+            "actual_plan_path": "assets/plans/2331efb7e91d65ec99bc.jpg",
+            "actual_plan_sha256": "2331efb7e91d65ec99bc6b4726eb241af471ee4af9cd11e4868add94ea77aec3",
+            "source_url": "https://esf.fang.com/chushou/3_486895411.htm",
+            "source_ref": "turn8148view0",
+            "floorplan_top_cropped": false
+          }
+        },
+        {
+          "id": "fang:3_511325337",
+          "price": 265.0,
+          "unit": 29602.0,
+          "area": 89.52,
+          "layout": "2室1厅1卫+书房",
+          "plans": [
+            "assets/plans/cf6154e2e310ceeb8119.jpg",
+            "assets/plans/b89b5196c42f4809768c.jpg"
+          ],
+          "url": "https://m.fang.com/esf/bj/3_511325337.html?source_page=13",
+          "source": "房天下公开网页",
+          "checked": "2026-12-12T04:53:22+08:00",
+          "review": "来源：房天下公开网页。265万89.52㎡高层/15，实际两独立卧室10.3/13.9㎡，另独立有门窗书房5.8㎡，本套8室内+实际图9槽全部实看；客厅狭长，第三个房间按书房，不凭广告称原生三居。原移动详情Crawled today，完整总价/精确面积/楼层已取得；发布2026-08-04与本轮报价观察日分列，不伪造平台报价日期。所属与门址均明确北街家园八区，只用已核正式2326米沙河高教园A2（限2500），步行31分钟与地铁站间约25分钟分列，不宣称门到公司25分钟。实体唯一对齐、与已有两套确认及本批另一套实际图/装修/家具不相同，通过基础条件；旧265/整数90待核广告不另计确认也不重开其冷却源。两张实际图均上沿裁切无指北，南北通透/朝南及南向面宽不能凭广告补齐；结构凹口、未知品质保留，不生成最终好房分。 233补图：232新源3_486857570与本规范八张室内逐一同场景、平面房间尺寸相同，已证同套；新完整图保留指北及底阳台，N向上，南客厅/较大主卧B13.9、北次卧A10.3（朝南0/1），南北通风路径可见，南向展开窄且进深长；效率仍未知，不称全项品质通过。价格265、建筑面积89.52、两卧+书房资格及正式2326米路线不变，保留旧稳定图/收藏键；新完整图优先查看。",
+          "title": "北街家园八区 2室1厅 89.52平",
+          "score": 53.13,
+          "rank": 82,
+          "scores": {
+            "price": 67.5,
+            "location": 28.0,
+            "area": 43.91,
+            "layout": 90.0
+          },
+          "commuteMinutes": 56.0,
+          "layoutQuality": {
+            "checks": {
+              "ventilation": {
+                "value": true,
+                "note": "补充完整本套图N向上，南侧客厅/卧室B阳台窗与北侧卧室A、厨房及书房外窗可在房门开启时形成南北通风路径；8本套实拍与旧规范同场景同尺寸证实同套。",
+                "plan": "assets/plans/cf6154e2e310ceeb8119.jpg"
+              },
+              "allBright": {
+                "value": true,
+                "note": "完整实际图卧室A10.3北窗、较大卧室B13.9南阳台外窗、书房5.8北窗、厨房9.8北窗、卫生间4.8西外窗均明确，实际室内对应；与原全明依据一致。",
+                "plan": "assets/plans/cf6154e2e310ceeb8119.jpg"
+              },
+              "livingSouth": {
+                "value": true,
+                "note": "补充完整图明确指北向上，客厅24.7下侧南向外窗；不再以旧裁切图或广告推方位。",
+                "plan": "assets/plans/cf6154e2e310ceeb8119.jpg"
+              },
+              "masterSouth": {
+                "value": true,
+                "note": "较大卧室B13.9位于图下侧，通过南阳台2.9对外采光，按较大卧室为主卧，朝南已核。",
+                "plan": "assets/plans/cf6154e2e310ceeb8119.jpg"
+              },
+              "secondarySouth": {
+                "value": 0,
+                "note": "另一实际卧室A10.3在上侧北向外窗，实际次卧1间中朝南0间；书房5.8不额外当主卧或次卧计比例。",
+                "plan": "assets/plans/cf6154e2e310ceeb8119.jpg"
+              },
+              "regularShape": {
+                "value": false,
+                "note": "主体上部厨房/书房突出、腰部通道与下部主卧错位，多个大凹口，非标准长方形；原结构短板保留。",
+                "plan": "assets/plans/cf6154e2e310ceeb8119.jpg"
+              },
+              "efficient": {
+                "value": null,
+                "note": "客厅兼入户到厨卫及两卧通行，缺完整有效面积/无效动线比例核算，不因多书房或建筑面积给高效通过。",
+                "plan": "assets/plans/cf6154e2e310ceeb8119.jpg"
+              },
+              "frontage": {
+                "value": 0,
+                "note": "完整图南侧总展开约3635+3185=6820毫米，纵深显著更长；主体非南向大面宽浅进深。完整阳台与指北已核，但不把建筑面积当品质优势。",
+                "plan": "assets/plans/cf6154e2e310ceeb8119.jpg"
+              }
+            },
+            "checked_at": "2026-12-12T05:25:22+08:00",
+            "criteria_version": 2,
+            "method": "233补图：232新源3_486857570与本规范八张室内逐一同场景、平面房间尺寸相同，已证同套；新完整图保留指北及底阳台，N向上，南客厅/较大主卧B13.9、北次卧A10.3（朝南0/1），南北通风路径可见，南向展开窄且进深长；效率仍未知，不称全项品质通过。价格265、建筑面积89.52、两卧+书房资格及正式2326米路线不变，保留旧稳定图/收藏键；新完整图优先查看。",
+            "actual_plan_path": "assets/plans/cf6154e2e310ceeb8119.jpg",
+            "actual_plan_sha256": "cf6154e2e310ceeb81196829020d958fcb3650c0a1703ff7978420cc25852f2c",
+            "source_url": "https://m.fang.com/esf/bj/3_486857570.html?source_page=13",
+            "source_ref": "turn8289view0",
+            "canonical_house_id": "3_511325337",
+            "supplement_source_house_id": "3_486857570",
+            "floorplan_top_cropped": false,
+            "orientation_unverified": false,
+            "previous_actual_plan_sha256": "b89b5196c42f4809768c3248d516b6bf08cc00e7d36b317ae9df58f3f0a79f55",
+            "existing_plan_assets_preserved": [
+              "assets/plans/b89b5196c42f4809768c.jpg"
+            ]
+          }
+        },
+        {
+          "id": "fang:3_511324784",
+          "price": 322.0,
+          "unit": 37161.0,
+          "area": 86.65,
+          "layout": "2室1厅1卫",
+          "plans": [
+            "assets/plans/8287817b5d4fa9fd1e4a.jpg"
+          ],
+          "url": "https://m.fang.com/esf/bj/3_511324784.html?source_page=13",
+          "source": "房天下公开网页",
+          "checked": "2026-12-12T04:53:22+08:00",
+          "review": "来源：房天下公开网页。322万86.65㎡底层/18，实际两独立卧室9.3/15.9㎡，本套5室内+实际图6槽全部实看；卫生间4.4㎡无外窗、实拍浴室未见对外窗，暗卫明确保留。原移动详情Crawled today，完整总价/精确面积/楼层已取得；发布2026-08-04与本轮报价观察日分列，不伪造平台报价日期。所属与门址均明确北街家园八区，只用已核正式2326米沙河高教园A2（限2500），步行31分钟与地铁站间约25分钟分列，不宣称门到公司25分钟。实体唯一对齐、与已有两套确认及本批另一套实际图/装修/家具不相同，通过基础条件；旧265/整数90待核广告不另计确认也不重开其冷却源。两张实际图均上沿裁切无指北，南北通透/朝南及南向面宽不能凭广告补齐；结构凹口、未知品质保留，不生成最终好房分。",
+          "title": "昌平北街家园(八区)装修客厅朝南落地窗",
+          "score": 42.28,
+          "rank": 147,
+          "scores": {
+            "price": 39.0,
+            "location": 28.0,
+            "area": 40.72,
+            "layout": 80.0
+          },
+          "commuteMinutes": 56.0,
+          "layoutQuality": {
+            "checks": {
+              "ventilation": {
+                "value": null,
+                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
+                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
+              },
+              "livingSouth": {
+                "value": null,
+                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
+                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
+              },
+              "masterSouth": {
+                "value": null,
+                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
+                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
+              },
+              "secondarySouth": {
+                "value": null,
+                "note": "本套实际图上沿裁切未保留指北，图与实拍可见窗位但未独立核实方位，不能凭南北/客厅朝南广告或同小区他套方向确认。",
+                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
+              },
+              "allBright": {
+                "value": false,
+                "note": "本套图卫生间4.4㎡外侧西墙为实体墙无窗，浴室实拍未见对外窗；厨房5.7外窗不能代替暗卫。",
+                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
+              },
+              "regularShape": {
+                "value": false,
+                "note": "主体多处凹口：上部厨/书房或卧室、腰部过道和下部主卧向侧边错位突出，非标准长方形；未见斜墙。",
+                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
+              },
+              "efficient": {
+                "value": null,
+                "note": "客厅兼入户及卧室通行、厨卫与卧室错位；未完整核算有效使用面积和无效动线比例，不因建筑面积或书房数量给高效分。",
+                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
+              },
+              "frontage": {
+                "value": null,
+                "note": "图上沿指北缺失且底部阳台被裁，无法独立确定南向有效面宽及完整进深；不以横向总尺寸当南向面宽。",
+                "plan": "assets/plans/8287817b5d4fa9fd1e4a.jpg"
+              }
+            },
+            "checked_at": "2026-12-12T04:53:09+08:00",
+            "criteria_version": 2,
+            "method": "322万86.65㎡底层/18，实际两独立卧室9.3/15.9㎡，本套5室内+实际图6槽全部实看；卫生间4.4㎡无外窗、实拍浴室未见对外窗，暗卫明确保留。原移动详情Crawled today，完整总价/精确面积/楼层已取得；发布2026-08-04与本轮报价观察日分列，不伪造平台报价日期。所属与门址均明确北街家园八区，只用已核正式2326米沙河高教园A2（限2500），步行31分钟与地铁站间约25分钟分列，不宣称门到公司25分钟。实体唯一对齐、与已有两套确认及本批另一套实际图/装修/家具不相同，通过基础条件；旧265/整数90待核广告不另计确认也不重开其冷却源。两张实际图均上沿裁切无指北，南北通透/朝南及南向面宽不能凭广告补齐；结构凹口、未知品质保留，不生成最终好房分。",
+            "actual_plan_path": "assets/plans/8287817b5d4fa9fd1e4a.jpg",
+            "actual_plan_sha256": "8287817b5d4fa9fd1e4a0b45ba02b55f645260a58a9e9c49bdbbe03759f877ee",
+            "source_url": "https://m.fang.com/esf/bj/3_511324784.html?source_page=13",
+            "source_ref": "turn8264view0",
+            "floorplan_top_cropped": true,
+            "orientation_unverified": true
+          }
+        }
+      ],
+      "score": 55.44,
+      "rank": 37
     },
     {
       "id": "amap:B0FFG96JXZ",
@@ -10526,7 +10533,7 @@
       "note": "仅对已确认合格房源评分。位置使用入口步行时间加既有地铁到西二旗估计，并兼顾步行距离。建筑面积140㎡封顶；价格200万元以下封顶。小区以同一套最高分房源为代表，不混用不同房源的面积、价格和户型。"
     },
     "note": "这是当前已确认房源的比较分，不代表全市场排序或成交价判断；所有分项0至100。地铁时间沿用估计，建筑面积按挂牌记载。",
-    "updated": "2026-12-12T04:54:33+08:00"
+    "updated": "2026-12-12T05:25:37+08:00"
   },
-  "imageCount": 227
+  "imageCount": 228
 }
