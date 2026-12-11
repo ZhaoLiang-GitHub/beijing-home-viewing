@@ -8,9 +8,9 @@ let favorites=new Set();try{favorites=new Set(JSON.parse(localStorage.getItem('h
 const expanded=new Set();const dialog=$('photo-dialog');let gallery={house:null,index:0};
 const fmt=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2});
 const beds=h=>/^(2|两居|二居)/.test(h.layout.replace(/\s/g,''))?2:3;
-function filtered(){
+function filtered(ignoreSelection=false){
  const q=$('query').value.trim().toLowerCase(),station=$('station').value,bed=$('bedrooms').value,max=+$('budget').value;
- let groups=DATA.communities.map(c=>({...c,houses:c.houses.filter(h=>h.price<=max&&(!state.planFavoritesOnly||PF.hasHouse(h))&&(!bed||beds(h)===+bed)&&(!q||[c.name,c.station,c.district,h.id,h.title].some(t=>String(t).toLowerCase().includes(q))))})).filter(c=>c.houses.length&&(!station||c.station===station)&&(!state.selected||c.id===state.selected)&&(!state.favoritesOnly||favorites.has(c.id)));
+ let groups=DATA.communities.map(c=>({...c,houses:c.houses.filter(h=>h.price<=max&&(!state.planFavoritesOnly||PF.hasHouse(h))&&(!bed||beds(h)===+bed)&&(!q||[c.name,c.station,c.district,h.id,h.title].some(t=>String(t).toLowerCase().includes(q))))})).filter(c=>c.houses.length&&(!station||c.station===station)&&(ignoreSelection||!state.selected||c.id===state.selected)&&(!state.favoritesOnly||favorites.has(c.id)));
  if($('sort').value==='composite')groups.forEach(c=>c.houses.sort((a,b)=>b.score-a.score||a.rank-b.rank));
  const unit=c=>Math.min(...c.houses.map(h=>h.unit)),price=c=>Math.min(...c.houses.map(h=>h.price));
  groups.sort((a,b)=>{switch($('sort').value){case'composite':return Math.max(...b.houses.map(h=>h.score))-Math.max(...a.houses.map(h=>h.score))||a.rank-b.rank;case'unit':return unit(a)-unit(b);case'price':return price(a)-price(b);case'walk':return a.walk-b.walk;default:return Number(b.gcj[1]>=40)-Number(a.gcj[1]>=40)||unit(a)-unit(b);}});
@@ -55,8 +55,8 @@ function coveragePopup(c){
  return p;
 }
 function mapCommunities(){
- if(!coverage)return DATA.communities.map(c=>({...c,status:'confirmed',statusLabel:'已确认合格房源',origin:'高德入口坐标',walkingStatus:'passed'}));
- const scope=$('map-scope').value,q=$('map-query').value.trim().toLowerCase(),ids=new Set(currentGroups.map(c=>c.id));
+ if(!coverage)return filtered(true).map(c=>({...c,status:'confirmed',statusLabel:'已确认合格房源',origin:'高德入口坐标',walkingStatus:'passed'}));
+ const scope=$('map-scope').value,q=$('map-query').value.trim().toLowerCase(),ids=new Set(filtered(true).map(c=>c.id));
  return coverage.items.filter(c=>c.wgs&&(scope==='all'||(scope==='confirmed'?ids.has(c.id):c.walkingStatus==='included'))&&(!q||[c.name,c.station,c.district].some(t=>t.toLowerCase().includes(q))));
 }
 function initMap(){
@@ -85,7 +85,7 @@ function updateMap(fit){
 function renderCoverage(){
  if(!coverage)return;const q=$('coverage-query').value.trim().toLowerCase(),status=$('coverage-status').value;
  const rows=coverage.items.filter(c=>(!q||[c.name,c.station,c.district].some(t=>t.toLowerCase().includes(q)))&&(!status||c.status===status));coveragePage=Math.min(coveragePage,Math.max(0,Math.ceil(rows.length/40)-1));
- $('coverage-rows').replaceChildren(...rows.slice(coveragePage*40,(coveragePage+1)*40).map(c=>{const tr=el('tr');for(const v of [c.name,c.station,c.walk?fmt(c.walk)+'米':'待核',c.statusLabel])tr.append(el('td',v));const td=el('td'),go=el('button','地图定位');go.onclick=()=>{if(!c.wgs)return;$('map-panel').hidden=false;$('map-toggle').setAttribute('aria-expanded','true');$('map-toggle').textContent='收起地图';initMap();map.invalidateSize();$('map-scope').value='all';$('map-query').value=c.name;updateMap(false);map.setView(c.wgs.slice().reverse(),15);L.popup().setLatLng(c.wgs.slice().reverse()).setContent(coveragePopup(c)).openOn(map);$('map-panel').scrollIntoView({behavior:'smooth'});};go.disabled=!c.wgs;td.append(go);tr.append(td);return tr;}));$('coverage-page').textContent=`${fmt(rows.length)}条 · 第${coveragePage+1}/${Math.max(1,Math.ceil(rows.length/40))}页`;$('coverage-prev').disabled=coveragePage===0;$('coverage-next').disabled=(coveragePage+1)*40>=rows.length;
+ $('coverage-rows').replaceChildren(...rows.slice(coveragePage*40,(coveragePage+1)*40).map(c=>{const tr=el('tr');for(const v of [c.name,c.station,c.walk?fmt(c.walk)+'米':'待核',c.statusLabel])tr.append(el('td',v));const td=el('td'),go=el('button','地图定位');go.onclick=()=>{if(!c.wgs)return;$('map-panel').hidden=false;$('map-toggle').setAttribute('aria-expanded','true');$('map-toggle').textContent='收起地图';initMap();map.invalidateSize();$('map-scope').value='all';$('map-query').value='';updateMap(false);map.setView(c.wgs.slice().reverse(),15);L.popup().setLatLng(c.wgs.slice().reverse()).setContent(coveragePopup(c)).openOn(map);$('map-panel').scrollIntoView({behavior:'smooth'});};go.disabled=!c.wgs;td.append(go);tr.append(td);return tr;}));$('coverage-page').textContent=`${fmt(rows.length)}条 · 第${coveragePage+1}/${Math.max(1,Math.ceil(rows.length/40))}页`;$('coverage-prev').disabled=coveragePage===0;$('coverage-next').disabled=(coveragePage+1)*40>=rows.length;
 }
 async function loadMapData(){
  const results=await Promise.allSettled([fetch('community-coverage.json').then(r=>{if(!r.ok)throw Error('coverage');return r.json();}),fetch('metro-network.json').then(r=>{if(!r.ok)throw Error('metro');return r.json();})]);
