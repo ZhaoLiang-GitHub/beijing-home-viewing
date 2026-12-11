@@ -4,6 +4,7 @@ on:
     branches: [main]
   workflow_dispatch:
 permissions:
+  actions: read
   contents: read
   pages: write
   id-token: write
@@ -26,7 +27,32 @@ jobs:
       - name: Upload housing artifact
         uses: actions/upload-pages-artifact@v4
         with:
+          name: housing-pages-${{ github.run_id }}-${{ github.run_attempt }}
           path: _site
+      - name: Wait for artifact metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PAGES_ARTIFACT: housing-pages-${{ github.run_id }}-${{ github.run_attempt }}
+        run: |
+          python3 - <<'PY'
+          import json, os, time, urllib.request
+          url = f"{os.environ['GITHUB_API_URL']}/repos/{os.environ['GITHUB_REPOSITORY']}/actions/runs/{os.environ['GITHUB_RUN_ID']}/artifacts?per_page=100"
+          headers = {"Authorization": "Bearer " + os.environ["GH_TOKEN"], "Accept": "application/vnd.github+json"}
+          for attempt in range(12):
+              with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=30) as response:
+                  artifacts = json.load(response)["artifacts"]
+              matching = [a for a in artifacts if a["name"] == os.environ["PAGES_ARTIFACT"] and not a["expired"]]
+              if len(matching) == 1:
+                  print("Uploaded Pages artifact is visible.")
+                  break
+              if len(matching) > 1:
+                  raise SystemExit("Multiple artifacts for the current attempt")
+              time.sleep(5)
+          else:
+              raise SystemExit("Uploaded Pages artifact metadata did not become visible")
+          PY
       - name: Deploy housing Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          artifact_name: housing-pages-${{ github.run_id }}-${{ github.run_attempt }}
