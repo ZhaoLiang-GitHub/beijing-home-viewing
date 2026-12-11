@@ -35,6 +35,8 @@ function community(c){
 function render(fitMap=false){
  currentGroups=filtered();state.page=Math.max(0,Math.min(state.page,Math.ceil(currentGroups.length/PAGE_SIZE)-1));const houses=currentGroups.reduce((s,c)=>s+c.houses.length,0);$('result-count').textContent=`${currentGroups.length}个小区 · ${houses}套房源`;$('clear-selection').hidden=!state.selected;const all=filtered(true);$('community-total').textContent=all.length;$('house-total').textContent=all.reduce((n,c)=>n+c.houses.length,0);$('plan-total').textContent=all.reduce((n,c)=>n+c.houses.reduce((v,h)=>v+h.plans.length,0),0);
  $('results').hidden=!state.selected;$('community-list').replaceChildren(...currentGroups.slice(state.page*PAGE_SIZE,(state.page+1)*PAGE_SIZE).map(community));$('empty').hidden=!!currentGroups.length;$('previous').disabled=state.page===0;$('next').disabled=(state.page+1)*PAGE_SIZE>=currentGroups.length;$('page-info').textContent=currentGroups.length?`第${state.page+1} / ${Math.ceil(currentGroups.length/PAGE_SIZE)}页`:'';
+ const selected=state.selected&&coverage?.items.find(c=>c.id===state.selected);
+ if(selected&&!DATA.communities.some(c=>c.id===selected.id)){const detail=coveragePopup(selected);detail.className='community';$('community-list').replaceChildren(detail);$('result-count').textContent=selected.name+' · 排查资料';$('empty').hidden=true;}
  $('favorites').setAttribute('aria-pressed',String(state.favoritesOnly));PF.updateFilter($('plan-favorites'),DATA,state.planFavoritesOnly);if(map&&!$('map-panel').hidden)updateMap(fitMap);
 }
 function reset(){['walk','district','bedrooms'].forEach(id=>$(id).value='');$('budget').value='0-400';state.page=0;state.selected='';state.favoritesOnly=false;state.planFavoritesOnly=false;render(true);}
@@ -44,6 +46,7 @@ $('close-photo').onclick=()=>dialog.close();dialog.addEventListener('close',()=>
 $('previous-photo').onclick=()=>{if(gallery.index>0){gallery.index--;showGallery();}};$('next-photo').onclick=()=>{if(gallery.index<gallery.house.plans.length-1){gallery.index++;showGallery();}};
 document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowLeft')$('previous-photo').click();if(e.key==='ArrowRight')$('next-photo').click();});
 function showCommunity(c){state.selected=c.id;state.page=0;render();$('results').scrollIntoView({behavior:'smooth',block:'start'});}
+function showMapCommunity(c){const h=filtered(true).find(h=>h.id===c.id);if(h)reset();showCommunity(h||c);}
 let coverage=null,metro=null,metroLayer,communityRenderer,coveragePage=0;
 const colors={confirmed:'#087568',clue:'#8b5cb1',unsearched:'#788993',searched_no_valid_source:'#788993',walking_pending:'#c17b23',walking_excluded:'#bd5146'};
 function coveragePopup(c){
@@ -76,7 +79,7 @@ function updateMap(fit){
  if(!map)return;markerLayer.clearLayers();const items=mapCommunities();const bounds=[];
  // Draw non-confirmed first so the confirmed homes stay visible and clickable.
  const ordered=items.slice().sort((a,b)=>Number(a.status==='confirmed')-Number(b.status==='confirmed'));
- for(const c of ordered){const ll=c.wgs.slice().reverse();bounds.push(ll);const confirmed=c.status==='confirmed';L.circleMarker(ll,{renderer:communityRenderer,radius:confirmed?7:3.7,color:colors[c.status]||'#788993',weight:confirmed?2:1,fillColor:colors[c.status]||'#788993',fillOpacity:confirmed?.95:.55}).addTo(markerLayer).bindPopup(()=>coveragePopup(c)).bindTooltip(c.name);}
+ for(const c of ordered){const ll=c.wgs.slice().reverse();bounds.push(ll);const confirmed=c.status==='confirmed';L.circleMarker(ll,{renderer:communityRenderer,radius:confirmed?7:3.7,color:colors[c.status]||'#788993',weight:confirmed?2:1,fillColor:colors[c.status]||'#788993',fillOpacity:confirmed?.95:.55}).addTo(markerLayer).bindTooltip(c.name).on('click',()=>showMapCommunity(c));}
  $('map-count').textContent=`地图 · ${fmt(items.length)}个符合筛选的小区`;
  if(fit&&bounds.length){bounds.push(DATA.destination.wgs.slice().reverse());map.fitBounds(bounds,{padding:[30,30],maxZoom:15});}
 }
