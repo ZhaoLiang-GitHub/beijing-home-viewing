@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-11T19:46:54+08:00",
+  "updated_at": "2026-12-11T20:12:21+08:00",
   "target_records": 13782,
   "source_catalog_records": 20657,
   "preliminary_outside_records": 6875,
@@ -7,7 +7,7 @@
   "walking_over_2km": 1081,
   "walking_unresolved": 71,
   "confirmed_communities": 117,
-  "confirmed_listings": 190,
+  "confirmed_listings": 191,
   "communities_with_matched_sources": 6244,
   "walking_passed_without_matched_sources": 6386,
   "community_search_attempted": 12630,
