@@ -46,7 +46,7 @@ $('close-photo').onclick=()=>dialog.close();dialog.addEventListener('close',()=>
 $('previous-photo').onclick=()=>{if(gallery.index>0){gallery.index--;showGallery();}};$('next-photo').onclick=()=>{if(gallery.index<gallery.house.plans.length-1){gallery.index++;showGallery();}};
 document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowLeft')$('previous-photo').click();if(e.key==='ArrowRight')$('next-photo').click();});
 function showCommunity(c){state.selected=c.id;state.page=0;render();$('results').scrollIntoView({behavior:'smooth',block:'start'});}
-function showMapCommunity(c){const h=filtered(true).find(h=>h.id===c.id);if(h)reset();showCommunity(h||c);}
+function showMapCommunity(c){const h=filtered(true).find(h=>h.id===c.id);showCommunity(h||c);}
 let coverage=null,metro=null,metroLayer,communityRenderer,coveragePage=0;
 const colors={confirmed:'#087568',clue:'#8b5cb1',unsearched:'#788993',searched_no_valid_source:'#788993',walking_pending:'#c17b23',walking_excluded:'#bd5146'};
 function coveragePopup(c){
