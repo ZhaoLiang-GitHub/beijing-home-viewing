@@ -21,7 +21,10 @@ const awkward=Q.enrich({...base,id:'awkward',layoutQuality:{checks:{...checks,ef
 assert.equal(awkward.quality.status,'shortfall');assert(Q.compare(good,awkward)<0);
 const houses=JSON.parse(fs.readFileSync(path.join(root,'current-houses.json'),'utf8')).communities.flatMap(c=>c.houses).map(Q.enrich);
 const counts=houses.reduce((n,h)=>(n[h.quality.status]++,n),{verified:0,pending:0,shortfall:0});
-assert.equal(houses.length,189);assert.equal(Q.criteria.length,8);assert.equal(Q.criteria.reduce((n,x)=>n+x.weight,0),100);
+const snapshot=JSON.parse(fs.readFileSync(path.join(root,'snapshot-manifest.json'),'utf8'));
+assert.equal(houses.length,snapshot.displayed_houses);
+assert.equal(new Set(houses.map(h=>h.id)).size,houses.length);
+assert.equal(Q.criteria.length,8);assert.equal(Q.criteria.reduce((n,x)=>n+x.weight,0),100);
 assert.equal(Q.enrich({...base,plans:['https://example.org/assets/p.jpg'],layoutQuality:{checks}}).quality.known,8);
 const narrow=Q.enrich({...base,id:'narrow',layoutQuality:{checks:{...checks,frontage:{value:.2,note:'图示南向窄、进深大',plan:'assets/p.jpg'}}}});
 assert(Q.compare(good,narrow)<0);
@@ -35,5 +38,10 @@ assert.equal(byid.get('fang:3_511809826').quality.checks.allBright.value,0);
 assert.equal(byid.get('fang:3_486780253').quality.checks.frontage.value,0);
 assert.equal(byid.get('fang:3_510995425').quality.checks.regularShape.value,0);
 assert(houses.filter(h=>h.quality.unknown).every(h=>h.preferenceScore===null));
-assert.equal(houses.filter(h=>h.layoutQuality).length,46);
+const reviewed=houses.filter(h=>h.layoutQuality);
+assert(reviewed.length>=46,'Retain the initial floor plan review coverage');
+for(const h of reviewed){
+  const evidence=Object.values(h.layoutQuality.checks);
+  assert(evidence.length>0 && evidence.every(check=>h.plans.includes(check.plan)),h.id);
+}
 console.log(JSON.stringify({tests:'passed',houses:houses.length,counts,criteria:Q.criteria.length}));
