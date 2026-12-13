@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-13T15:58:01+08:00",
+  "updated_at": "2026-12-13T16:30:35+08:00",
   "target_records": 13782,
   "source_catalog_records": 20657,
   "preliminary_outside_records": 6875,
   "walking_passed": 12630,
   "walking_over_2km": 1081,
   "walking_unresolved": 71,
-  "confirmed_communities": 200,
-  "confirmed_listings": 361,
-  "communities_with_matched_sources": 6253,
-  "walking_passed_without_matched_sources": 6377,
+  "confirmed_communities": 204,
+  "confirmed_listings": 385,
+  "communities_with_matched_sources": 6254,
+  "walking_passed_without_matched_sources": 6376,
   "community_search_attempted": 12630,
   "community_review_closed": 0,
   "walking_passed_entrance_verified": 7625,
   "status_counts": {
     "walking_excluded": 696,
     "walking_pending": 456,
-    "searched_no_valid_source": 6377,
-    "clue": 6053,
-    "confirmed": 200
+    "searched_no_valid_source": 6376,
+    "clue": 6050,
+    "confirmed": 204
   },
   "coverage_note": "记录数不等同物理独立小区数；同名/分期保留ID，已核别名另有映射。预算目录读取完成不等于逐小区检索完成，找到房源也不等于该小区全部查完。"
 }
