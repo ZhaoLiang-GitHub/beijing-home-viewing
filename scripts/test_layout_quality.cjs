@@ -15,6 +15,13 @@ assert.equal(good.quality.status,'verified');assert.equal(good.quality.minimum,1
 assert(Q.compare(good,unknown)<0);assert(Q.compare(unknown,explicit)<0);
 const invalid=Q.enrich({...base,layoutQuality:{checks:Object.fromEntries(Q.criteria.map(x=>[x.key,{value:true,note:'其他房源图',plan:'other.jpg'}]))}});
 assert.equal(invalid.quality.known,0);
+const inspectedUnknown=Q.enrich({...base,layoutQuality:{checks:Object.fromEntries(Q.criteria.map(x=>[x.key,{value:null,note:'已查看，指北或窗示不完整',plan:'assets/p.jpg'}])),reviewed_plan_assets:['assets/p.jpg']}});
+assert.equal(inspectedUnknown.quality.known,0);assert.equal(inspectedUnknown.quality.reviewed,8);
+assert.equal(inspectedUnknown.quality.inspected,true);assert.equal(inspectedUnknown.preferenceScore,null);
+assert.equal(inspectedUnknown.quality.checks.frontage.note,'已查看，指北或窗示不完整');
+assert.equal(unknown.quality.reviewed,0);assert.equal(unknown.quality.inspected,false);
+const uninspectedExtraPlan=Q.enrich({...base,plans:['assets/p.jpg','assets/second.jpg'],layoutQuality:{checks,reviewed_plan_assets:['assets/p.jpg']}});
+assert.equal(uninspectedExtraPlan.quality.inspected,false,'Multi-plan units require every plan to be inspected');
 const southOne=Q.enrich({...base,id:'one',layoutQuality:{checks:{...checks,secondarySouth:{value:.5,note:'两次卧中一间朝南',plan:'assets/p.jpg'}}}});
 assert(Q.compare(good,southOne)<0);
 const awkward=Q.enrich({...base,id:'awkward',layoutQuality:{checks:{...checks,efficient:{value:false,note:'长走廊和斜角造成浪费',plan:'assets/p.jpg'}}}});
@@ -39,9 +46,14 @@ assert.equal(byid.get('fang:3_486780253').quality.checks.frontage.value,0);
 assert.equal(byid.get('fang:3_510995425').quality.checks.regularShape.value,0);
 assert(houses.filter(h=>h.quality.unknown).every(h=>h.preferenceScore===null));
 const reviewed=houses.filter(h=>h.layoutQuality);
-assert(reviewed.length>=46,'Retain the initial floor plan review coverage');
+assert.equal(reviewed.length,houses.length,'Every currently displayed unit has plan-review evidence');
+assert(houses.every(h=>h.quality.reviewed===8 && h.quality.inspected),'All eight criteria and all current plan assets inspected');
 for(const h of reviewed){
   const evidence=Object.values(h.layoutQuality.checks);
-  assert(evidence.length>0 && evidence.every(check=>h.plans.includes(check.plan)),h.id);
+  assert(evidence.length===8 && evidence.every(check=>h.plans.includes(check.plan)&&check.note),h.id);
 }
-console.log(JSON.stringify({tests:'passed',houses:houses.length,counts,criteria:Q.criteria.length}));
+const report=JSON.parse(fs.readFileSync(path.join(root,'current-houses.json'),'utf8')).qualityRanking;
+assert.equal(report.houses,houses.length);assert.equal(report.unreviewed,0);
+assert.equal(report.fully_determinate,houses.filter(h=>h.quality.complete).length);
+assert.equal(report.with_indeterminate_items,houses.filter(h=>!h.quality.complete).length);
+console.log(JSON.stringify({tests:'passed',houses:houses.length,counts,criteria:Q.criteria.length,inspected:houses.filter(h=>h.quality.inspected).length,determinate:report.fully_determinate,indeterminate:report.with_indeterminate_items}));
