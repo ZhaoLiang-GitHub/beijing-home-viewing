@@ -1,6 +1,8 @@
 (async()=>{
 'use strict';
-const DATA=await window.HousingSource.data;await window.PlanFavorites.ready;
+const {projects,quote,referenceLinks}=window.HousingSource;
+const verified=await window.HousingSource.data;
+const DATA={...verified,communities:[...verified.communities,...projects]};await window.PlanFavorites.ready;
 const $=id=>document.getElementById(id);
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};
 const PF=window.PlanFavorites;
@@ -8,19 +10,24 @@ const state={page:0,selected:'',favoritesOnly:false,planFavoritesOnly:false};con
 
 const expanded=new Set();const dialog=$('photo-dialog');let gallery={house:null,index:0};
 const fmt=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2});
-const layoutKind=h=>Number(h.scores?.layout)===90?'study':Number(h.scores?.layout)===100?'three':'two';
+const layoutKind=h=>h.reference?h.kind:Number(h.scores?.layout)===90?'study':Number(h.scores?.layout)===100?'three':'two';
 function filtered(ignoreSelection=false){
  const district=$('district').value,layout=$('bedrooms').value,walk=+$('walk').value||Infinity,[min,max]=$('budget').value.split('-').map(Number);
- let groups=DATA.communities.filter(c=>(!district||c.district===district)&&c.walk<=walk).map(c=>({...c,houses:c.houses.filter(h=>h.price>=min&&h.price<=max&&(!layout||layoutKind(h)===layout)&&(!state.planFavoritesOnly||PF.hasHouse(h)))})).filter(c=>c.houses.length&&(ignoreSelection||!state.selected||c.id===state.selected)&&(!state.favoritesOnly||PF.hasCommunity(c.id)));
- groups.forEach(c=>c.houses.sort((a,b)=>b.score-a.score||a.rank-b.rank));
- groups.sort((a,b)=>Math.max(...b.houses.map(h=>h.score))-Math.max(...a.houses.map(h=>h.score))||a.rank-b.rank);
+ let groups=DATA.communities.filter(c=>(!district||c.district===district)&&c.walk<=walk).map(c=>({...c,houses:c.houses.filter(h=>(h.price==null?(min===0&&max===400):h.price>=min&&h.price<=max)&&(!layout||layoutKind(h)===layout)&&(!state.planFavoritesOnly||PF.hasHouse(h)))})).filter(c=>c.houses.length&&(ignoreSelection||!state.selected||c.id===state.selected)&&(!state.favoritesOnly||PF.hasCommunity(c.id)));
+ groups.filter(c=>!c.reference).forEach(c=>c.houses.sort((a,b)=>b.score-a.score||a.rank-b.rank));
+ groups.sort((a,b)=>a.reference||b.reference?(a.reference&&b.reference?a.walk-b.walk:Number(!!a.reference)-Number(!!b.reference)):Math.max(...b.houses.map(h=>h.score))-Math.max(...a.houses.map(h=>h.score))||a.rank-b.rank);
  return groups;
 }
 
 function listing(h,c){
- const row=el('article',undefined,'listing');const im=el('button',undefined,'floorplan-button');im.type='button';im.setAttribute('aria-label',`查看${c.name} ${h.price}万元房源的户型图`);
+ const row=el('article',undefined,'listing');const im=el('button',undefined,'floorplan-button');im.type='button';im.setAttribute('aria-label',`查看${c.name} ${h.area}㎡${quote(h)}的户型图`);
  const img=el('img');const preview=state.planFavoritesOnly?h.plans.find(path=>PF.has(h,path))||h.plans[0]:h.plans[0];img.src=preview;img.alt=`${c.name} ${h.layout} 户型图`;img.loading='lazy';img.width=175;img.height=170;im.append(img,el('span',`${h.plans.length}张 · 点击放大`,'image-count'));im.onclick=()=>openGallery(h,c,h.plans.indexOf(preview));const previewBox=el('div',undefined,'plan-preview');previewBox.append(im,PF.bind(el('button'),h,preview));
- const info=el('div',undefined,'listing-info');const price=el('div',`${fmt(h.price)}万`,'price');if(h.price<350)price.append(el('small','低于350万备选'));info.append(price,el('p',`${h.layout} · ${fmt(h.area)}㎡`,'layout'),el('div',`单价 ${fmt(h.unit)} 元/㎡`,'unit'));
+ const info=el('div',undefined,'listing-info');if(h.reference){
+   info.append(el('div',quote(h),'price'),el('p',`${h.layout} · ${fmt(h.area)}㎡`,'layout'),
+    el('div',h.caption+' · 2026-12-15','unit'),referenceLinks(h));
+   row.append(previewBox,info);return row;
+ }
+ const price=el('div',quote(h),'price');if(h.price<350)price.append(el('small','低于350万备选'));info.append(price,el('p',`${h.layout} · ${fmt(h.area)}㎡`,'layout'),el('div',`单价 ${fmt(h.unit)} 元/㎡`,'unit'));
  const foot=el('div',undefined,'listing-foot'),link=el('a','原挂牌');link.href=h.url;link.target='_blank';link.rel='noopener noreferrer';foot.append(link,el('span',`${h.source} · ${h.checked.slice(0,10)}`));info.append(foot);
  const review=el('details',undefined,'review');review.append(el('summary','核图说明与房源编号'),el('p',h.review),el('p',`房源编号：${h.id}`));info.append(review);row.append(previewBox,info);return row;
 }
@@ -28,21 +35,21 @@ function community(c){
  const card=el('article',undefined,'community');card.id='community-'+c.id.replace(/[^a-zA-Z0-9]/g,'');
  const head=el('div',undefined,'community-head'),heading=el('div');heading.append(el('h4',c.name),el('div',`${c.district} · ${c.station}站`,'community-sub'));
  const fav=PF.bindCommunity(el('button',undefined,'favorite'),c);head.append(heading,fav);
- const meta=el('div',undefined,'community-meta');meta.append(el('span',`入口步行 ${fmt(c.walk)}米`,'tag'),el('span',`已核符合 ${c.confirmedCount}套`,'tag neutral'));if(c.metroMinutes)meta.append(el('span',`地铁到西二旗约${c.metroMinutes}分`,'tag neutral'));
+ const meta=el('div',undefined,'community-meta');meta.append(el('span',`${c.reference?c.walkLabel:'入口步行'} ${fmt(c.walk)}米`,'tag'),el('span',c.reference?'房源待核':`已核符合 ${c.confirmedCount}套`,c.reference?'tag ref-tag':'tag neutral'));if(c.metroMinutes)meta.append(el('span',`地铁到西二旗约${c.metroMinutes}分`,'tag neutral'));
 
- card.append(head,meta);const show=expanded.has(c.id)?c.houses:c.houses.slice(0,2);show.forEach(h=>card.append(listing(h,c)));
- if(c.houses.length>2){const more=el('button',expanded.has(c.id)?'收起房源':`查看本小区全部${c.houses.length}套`,'show-more');more.onclick=()=>{expanded.has(c.id)?expanded.delete(c.id):expanded.add(c.id);render();};card.append(more);}return card;
+ card.append(head,meta);if(c.reference)card.append(el('p',c.info,'project-note'));const show=c.reference||expanded.has(c.id)?c.houses:c.houses.slice(0,2);show.forEach(h=>card.append(listing(h,c)));
+ if(!c.reference&&c.houses.length>2){const more=el('button',expanded.has(c.id)?'收起房源':`查看本小区全部${c.houses.length}套`,'show-more');more.onclick=()=>{expanded.has(c.id)?expanded.delete(c.id):expanded.add(c.id);render();};card.append(more);}return card;
 }
 function render(fitMap=false){
- currentGroups=filtered();state.page=Math.max(0,Math.min(state.page,Math.ceil(currentGroups.length/PAGE_SIZE)-1));const houses=currentGroups.reduce((s,c)=>s+c.houses.length,0);$('result-count').textContent=`${currentGroups.length}个小区 · ${houses}套房源`;$('clear-selection').hidden=!state.selected;const all=filtered(true);$('community-total').textContent=all.length;$('house-total').textContent=all.reduce((n,c)=>n+c.houses.length,0);$('plan-total').textContent=all.reduce((n,c)=>n+c.houses.reduce((v,h)=>v+h.plans.length,0),0);
+ currentGroups=filtered();state.page=Math.max(0,Math.min(state.page,Math.ceil(currentGroups.length/PAGE_SIZE)-1));const houses=currentGroups.reduce((s,c)=>s+c.houses.length,0);$('result-count').textContent=currentGroups[0]?.reference&&state.selected?`${currentGroups[0].name} · ${houses}张参考图`:`${currentGroups.length}个小区 · ${houses}套房源`;$('clear-selection').hidden=!state.selected;const all=filtered(true);$('community-total').textContent=all.length;$('house-total').textContent=all.filter(c=>!c.reference).reduce((n,c)=>n+c.houses.length,0);$('plan-total').textContent=all.reduce((n,c)=>n+c.houses.reduce((v,h)=>v+h.plans.length,0),0);
  $('results').hidden=!state.selected;$('community-list').replaceChildren(...currentGroups.slice(state.page*PAGE_SIZE,(state.page+1)*PAGE_SIZE).map(community));$('empty').hidden=!!currentGroups.length;$('previous').disabled=state.page===0;$('next').disabled=(state.page+1)*PAGE_SIZE>=currentGroups.length;$('page-info').textContent=currentGroups.length?`第${state.page+1} / ${Math.ceil(currentGroups.length/PAGE_SIZE)}页`:'';
  const selected=state.selected&&coverage?.items.find(c=>c.id===state.selected);
  if(selected&&!DATA.communities.some(c=>c.id===selected.id)){const detail=coveragePopup(selected);detail.className='community';$('community-list').replaceChildren(detail);$('result-count').textContent=selected.name+' · 排查资料';$('empty').hidden=true;}
  $('favorites').setAttribute('aria-pressed',String(state.favoritesOnly));PF.updateFilter($('plan-favorites'),DATA,state.planFavoritesOnly);if(map&&!$('map-panel').hidden)updateMap(fitMap);
 }
 function reset(){['walk','district','bedrooms'].forEach(id=>$(id).value='');$('budget').value='0-400';state.page=0;state.selected='';state.favoritesOnly=false;state.planFavoritesOnly=false;render(true);}
-function openGallery(h,c,index=0){gallery={house:h,index};$('photo-title').textContent=`${c.name} · ${fmt(h.price)}万元`;showGallery();if(!dialog.open)dialog.showModal();document.body.classList.add('dialog-open');$('close-photo').focus();}
-function showGallery(){const h=gallery.house,i=gallery.index;$('large-photo').src=h.plans[i];$('large-photo').alt=`${h.layout}户型图，第${i+1}张`;$('photo-counter').textContent=`${i+1} / ${h.plans.length} · ${h.id}`;$('original-plan').href=h.plans[i];$('previous-photo').disabled=i===0;$('next-photo').disabled=i===h.plans.length-1;PF.bind($('favorite-photo'),h,h.plans[i]);}
+function openGallery(h,c,index=0){gallery={house:h,index};$('photo-title').textContent=`${c.name} · ${h.area}㎡ · ${quote(h)}`;showGallery();if(!dialog.open)dialog.showModal();document.body.classList.add('dialog-open');$('close-photo').focus();}
+function showGallery(){const h=gallery.house,i=gallery.index;$('large-photo').src=h.plans[i];$('large-photo').alt=`${h.layout}户型图，第${i+1}张`;$('photo-counter').textContent=`${i+1} / ${h.plans.length} · ${h.reference?h.caption:h.id}`;$('original-plan').href=h.plans[i];$('previous-photo').disabled=i===0;$('next-photo').disabled=i===h.plans.length-1;PF.bind($('favorite-photo'),h,h.plans[i]);}
 $('close-photo').onclick=()=>dialog.close();dialog.addEventListener('close',()=>document.body.classList.remove('dialog-open'));
 $('previous-photo').onclick=()=>{if(gallery.index>0){gallery.index--;showGallery();}};$('next-photo').onclick=()=>{if(gallery.index<gallery.house.plans.length-1){gallery.index++;showGallery();}};
 document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowLeft')$('previous-photo').click();if(e.key==='ArrowRight')$('next-photo').click();});
@@ -57,9 +64,11 @@ function coveragePopup(c){
  return p;
 }
 function mapCommunities(){
- const groups=filtered(true),ids=new Set(filtered(true).map(c=>c.id));
+ const groups=filtered(true),ids=new Set(groups.map(c=>c.id));
+ const references=groups.filter(c=>c.reference);
+ const overrides=new Set(references.map(c=>c.id));
  if(!coverage)return groups.map(c=>({...c,status:'confirmed',statusLabel:'已确认合格房源',origin:'高德入口坐标',walkingStatus:'passed'}));
- return coverage.items.filter(c=>c.wgs&&ids.has(c.id));
+ return [...coverage.items.filter(c=>c.wgs&&ids.has(c.id)&&!overrides.has(c.id)),...references];
 }
 function initMap(){
  if(map)return;if(!window.L){$('map-note').textContent='地图暂时无法加载，请使用下方小区清单。';return;}
@@ -80,7 +89,17 @@ function updateMap(fit){
  if(!map)return;markerLayer.clearLayers();const items=mapCommunities();const bounds=[];
  // Draw non-confirmed first so the confirmed homes stay visible and clickable.
  const ordered=items.slice().sort((a,b)=>Number(a.status==='confirmed')-Number(b.status==='confirmed'));
- for(const c of ordered){const ll=c.wgs.slice().reverse();bounds.push(ll);const confirmed=c.status==='confirmed';L.circleMarker(ll,{renderer:communityRenderer,radius:confirmed?7:3.7,color:colors[c.status]||'#788993',weight:confirmed?2:1,fillColor:colors[c.status]||'#788993',fillOpacity:confirmed?.95:.55}).addTo(markerLayer).bindTooltip(c.name).on('click',()=>showMapCommunity(c));}
+ for(const c of ordered){const ll=c.wgs.slice().reverse();bounds.push(ll);
+  if(c.reference){
+   const label=el('span',c.name,'project-label');
+   const icon=L.divIcon({className:'project-pin pin-'+c.slug,iconSize:[16,16],iconAnchor:[8,8],html:label});
+   const marker=L.marker(ll,{icon,title:c.name,keyboard:true,alt:c.name,riseOnHover:true})
+    .addTo(markerLayer).on('click',()=>showCommunity(c));
+   marker.getElement().setAttribute('aria-label',c.name+'，查看参考户型');
+   continue;
+  }
+  const confirmed=c.status==='confirmed';L.circleMarker(ll,{renderer:communityRenderer,radius:confirmed?7:3.7,color:colors[c.status]||'#788993',weight:confirmed?2:1,fillColor:colors[c.status]||'#788993',fillOpacity:confirmed?.95:.55}).addTo(markerLayer).bindTooltip(c.name).on('click',()=>showMapCommunity(c));}
+ positionProjectLabels();
  $('map-count').textContent=`地图 · ${fmt(items.length)}个符合筛选的小区`;
  if(fit&&bounds.length){bounds.push(DATA.destination.wgs.slice().reverse());map.fitBounds(bounds,{padding:[30,30],maxZoom:15});}
 }
@@ -99,17 +118,29 @@ $('reset').onclick=reset;$('empty-reset').onclick=reset;$('favorites').onclick=(
 $('clear-selection').onclick=()=>{state.selected='';state.page=0;render();};
 $('community-total').textContent=DATA.communities.length;$('house-total').textContent=DATA.communities.reduce((n,c)=>n+c.houses.length,0);$('plan-total').textContent=DATA.imageCount;$('updated').textContent='清单更新：'+DATA.updated.slice(0,16).replace('T',' ');$('source-summary').textContent='资料来源：'+DATA.sources.join('、')+'。价格与户型均保留原挂牌链接。';render();
 
+function focusProject(){
+ const c=projects.find(project=>location.hash==='#'+project.slug);
+ if(!map||!c)return;
+ if(!filtered(true).some(item=>item.id===c.id))reset();
+ state.selected=c.id;state.page=0;render();
+ map.setView([40.161,116.267],map.getSize().x<520?11:13,{animate:false});
+ $('map-panel').scrollIntoView({block:'start'});
+}
+function positionProjectLabels(){
+ if(!map)return;
+ const frame=map.getContainer().getBoundingClientRect();
+ const label=map.getContainer().querySelector('.pin-guozijun .project-label');
+ if(!label)return;
+ label.style.transform='';
+ const rect=label.getBoundingClientRect();
+ if(rect.left<frame.left+8 && rect.right>frame.left){
+   const shift=Math.min(75,frame.left+8-rect.left);
+   label.style.transform='translate('+shift+'px,-34px)';
+ }
+}
 initMap();loadMapData();
+if(map)map.on('moveend resize',positionProjectLabels);
+window.addEventListener('hashchange',focusProject);
+focusProject();
 
 })().catch(error=>window.HousingSource.showError(error));
-
-function openPlanReferences() {
-  if (location.hash !== '#qingyuefu') return;
-  const section = document.getElementById('qingyuefu');
-  if (section) {
-    section.open = true;
-    section.scrollIntoView({block: 'start'});
-  }
-}
-window.addEventListener('hashchange', openPlanReferences);
-openPlanReferences();
