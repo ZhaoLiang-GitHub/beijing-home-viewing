@@ -45,3 +45,9 @@ button.viewed-control:hover{border-color:#166c57;background:#edf8f1}
 .listing-actions .viewed-control{min-width:180px}
 button.viewed-control:disabled{opacity:1;cursor:default}
 button.viewed-control:disabled:not(.is-viewed){color:#61736e;background:#f4f7f5;border-color:var(--line)}
+
+@media(max-width:760px){
+ header{flex-wrap:wrap;gap:14px}
+ header .download-links{display:grid;grid-template-columns:1fr 1.5fr 1fr 1fr;width:100%;gap:5px}
+ header .download{font-size:14px;text-align:center;white-space:nowrap;padding:8px 4px}
+}

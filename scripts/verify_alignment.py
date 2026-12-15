@@ -11,13 +11,13 @@ def verify(root,source=None,site_url=None,full=False):
         assert hashlib.sha256((root/p).read_bytes()).hexdigest()==sha,'Repository hash mismatch: '+rel
         if source:assert (Path(source)/p).read_bytes()==(root/p).read_bytes(),'Export mismatch: '+rel
     base=(site_url or manifest['public_url']).rstrip('/')+'/'
-    selected=list(files)if full else ['current-houses.json','community-coverage.json','metro-network.json','app.js','ranking.js','plan-favorites.js','housing-source.js','styles.css','ranking.css']
-    selected=list(dict.fromkeys(['index.html','ranking.html','favorites.html']+selected))
+    selected=list(files)if full else ['gallery.js','gallery.css','current-houses.json','community-coverage.json','metro-network.json','app.js','ranking.js','plan-favorites.js','housing-source.js','styles.css','ranking.css']
+    selected=list(dict.fromkeys(['index.html','ranking.html','favorites.html','gallery.html']+selected))
     def check(rel):
         req=urllib.request.Request(base+urllib.parse.quote(rel),headers={'User-Agent':'Housing snapshot alignment check'})
         with urllib.request.urlopen(req,timeout=45)as response:
             assert response.status==200,rel;blob=response.read()
-        if rel in ['index.html','ranking.html','favorites.html']:
+        if rel in ['index.html','ranking.html','favorites.html','gallery.html']:
             match=re.search(r'<script[^>]*id="housing-data"[^>]*>(.*?)</script>',blob.decode('utf-8'),re.S)
             assert match and json.loads(match.group(1))==data,'Published page data mismatch: '+rel
         else:assert hashlib.sha256(blob).hexdigest()==files[rel],'Published file mismatch: '+rel
