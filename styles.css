@@ -16,9 +16,3 @@
 @media(max-width:700px){.inventory-summary{align-items:flex-start;gap:6px;flex-direction:column}.toolbar .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.toolbar #reset{grid-column:1/-1;justify-self:end;padding:2px 0}.map-head{flex-direction:row;align-items:center;padding:11px 14px}.map-actions{gap:8px}.map-actions label{font-size:13px}#map{height:430px}.filter-actions #map-toggle{margin-left:0}.result-head>div{flex-wrap:wrap}.inventory-summary h2{font-size:21px}header{align-items:flex-start;flex-wrap:wrap}.download-links{gap:6px}}
 .tag.ref-tag{color:#863b0b;background:#fff1db}
 .project-note{font-size:15px;color:var(--muted);margin:0 0 14px}
-#map .project-pin{border-radius:50%;background:#bf5919;border:2px solid white;box-shadow:0 0 0 1px #aa4d14,0 1px 5px #42210a55;cursor:pointer}
-#map .project-label{display:block;position:absolute;white-space:nowrap;background:#fff9f0;color:#823907;border:1px solid #d99b6c;border-radius:7px;padding:4px 7px;line-height:1.35;font-size:14px;font-weight:650;box-shadow:0 1px 4px #3e240f21}
-#map .project-pin:hover .project-label,#map .project-pin:focus .project-label{background:#883d10;color:white}
-.pin-qingyuefu .project-label{bottom:16px;left:17px}
-.pin-wutong .project-label{top:17px;left:9px}
-.pin-guozijun .project-label{top:-7px;right:19px}

@@ -56,7 +56,6 @@ document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='Arrow
 function showCommunity(c){state.selected=c.id;state.page=0;render();$('results').scrollIntoView({behavior:'smooth',block:'start'});}
 function showMapCommunity(c){const h=filtered(true).find(h=>h.id===c.id);showCommunity(h||c);}
 let coverage=null,metro=null,metroLayer,communityRenderer,coveragePage=0;
-const colors={confirmed:'#087568',clue:'#8b5cb1',unsearched:'#788993',searched_no_valid_source:'#788993',walking_pending:'#c17b23',walking_excluded:'#bd5146'};
 function coveragePopup(c){
  const p=el('div',undefined,'map-popup');p.append(el('h4',c.name),el('p',`${c.district} · ${c.station}站`),el('p',c.walk?`保存路线 ${fmt(c.walk)}米 · ${c.origin}`:`${c.origin} · 路线待核`),el('p',c.statusLabel));
  const h=filtered(true).find(h=>h.id===c.id);
@@ -87,19 +86,12 @@ function drawMetro(){
 }
 function updateMap(fit){
  if(!map)return;markerLayer.clearLayers();const items=mapCommunities();const bounds=[];
- // Draw non-confirmed first so the confirmed homes stay visible and clickable.
- const ordered=items.slice().sort((a,b)=>Number(a.status==='confirmed')-Number(b.status==='confirmed'));
- for(const c of ordered){const ll=c.wgs.slice().reverse();bounds.push(ll);
-  if(c.reference){
-   const label=el('span',c.name,'project-label');
-   const icon=L.divIcon({className:'project-pin pin-'+c.slug,iconSize:[16,16],iconAnchor:[8,8],html:label});
-   const marker=L.marker(ll,{icon,title:c.name,keyboard:true,alt:c.name,riseOnHover:true})
-    .addTo(markerLayer).on('click',()=>showCommunity(c));
-   marker.getElement().setAttribute('aria-label',c.name+'，查看参考户型');
-   continue;
-  }
-  const confirmed=c.status==='confirmed';L.circleMarker(ll,{renderer:communityRenderer,radius:confirmed?7:3.7,color:colors[c.status]||'#788993',weight:confirmed?2:1,fillColor:colors[c.status]||'#788993',fillOpacity:confirmed?.95:.55}).addTo(markerLayer).bindTooltip(c.name).on('click',()=>showMapCommunity(c));}
- positionProjectLabels();
+ for(const c of items){
+  const ll=c.wgs.slice().reverse();
+  bounds.push(ll);
+  L.circleMarker(ll,{renderer:communityRenderer,radius:7,color:'#087568',weight:2,fillColor:'#087568',fillOpacity:0.95})
+   .addTo(markerLayer).bindTooltip(c.name).on('click',()=>showMapCommunity(c));
+ }
  $('map-count').textContent=`地图 · ${fmt(items.length)}个符合筛选的小区`;
  if(fit&&bounds.length){bounds.push(DATA.destination.wgs.slice().reverse());map.fitBounds(bounds,{padding:[30,30],maxZoom:15});}
 }
@@ -126,20 +118,7 @@ function focusProject(){
  map.setView([40.161,116.267],map.getSize().x<520?11:13,{animate:false});
  $('map-panel').scrollIntoView({block:'start'});
 }
-function positionProjectLabels(){
- if(!map)return;
- const frame=map.getContainer().getBoundingClientRect();
- const label=map.getContainer().querySelector('.pin-guozijun .project-label');
- if(!label)return;
- label.style.transform='';
- const rect=label.getBoundingClientRect();
- if(rect.left<frame.left+8 && rect.right>frame.left){
-   const shift=Math.min(75,frame.left+8-rect.left);
-   label.style.transform='translate('+shift+'px,-34px)';
- }
-}
 initMap();loadMapData();
-if(map)map.on('moveend resize',positionProjectLabels);
 window.addEventListener('hashchange',focusProject);
 focusProject();
 
