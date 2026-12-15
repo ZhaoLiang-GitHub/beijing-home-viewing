@@ -45,3 +45,11 @@ button.viewed-control:hover{border-color:#166c57;background:#edf8f1}
 .listing-actions .viewed-control{min-width:180px}
 button.viewed-control:disabled{opacity:1;cursor:default}
 button.viewed-control:disabled:not(.is-viewed){color:#61736e;background:#f4f7f5;border-color:var(--line)}
+
+.community-popup .leaflet-popup-content-wrapper{border-radius:12px}
+.community-popup .leaflet-popup-content{margin:15px 20px 15px 16px;min-width:168px}
+.community-info h4{color:var(--ink);padding-right:10px;line-height:1.4}
+.community-info p{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 10px;color:var(--muted)}
+.community-info strong{font-size:16px;color:var(--accent)}
+.community-info button{width:100%;min-height:40px;background:var(--accent);color:#fff;border:0;font-weight:550}
+.community-info button:hover{background:#004f4a}
