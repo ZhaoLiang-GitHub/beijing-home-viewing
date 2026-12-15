@@ -102,3 +102,14 @@ $('community-total').textContent=DATA.communities.length;$('house-total').textCo
 initMap();loadMapData();
 
 })().catch(error=>window.HousingSource.showError(error));
+
+function openPlanReferences() {
+  if (location.hash !== '#qingyuefu') return;
+  const section = document.getElementById('qingyuefu');
+  if (section) {
+    section.open = true;
+    section.scrollIntoView({block: 'start'});
+  }
+}
+window.addEventListener('hashchange', openPlanReferences);
+openPlanReferences();
