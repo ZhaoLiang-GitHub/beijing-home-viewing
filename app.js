@@ -69,29 +69,74 @@ function mapCommunities(){
  if(!coverage)return groups.map(c=>({...c,status:'confirmed',statusLabel:'已确认合格房源',origin:'高德入口坐标',walkingStatus:'passed'}));
  return [...coverage.items.filter(c=>c.wgs&&ids.has(c.id)&&!overrides.has(c.id)),...references];
 }
+const stationDots=[];
+let visibleCommunities=[];
+function openStation(dot){
+ const st=dot.station;
+ const card=el('div',undefined,'station-info');
+ card.append(el('strong',st.name.endsWith('站')?st.name:st.name+'站'));
+ const routes=el('div',undefined,'station-lines');
+ for(const name of st.lines){
+  const line=el('span',name);
+  line.style.setProperty('--route-color',metro.lines.find(l=>l.name===name)?.color||'#527570');
+  routes.append(line);
+ }
+ card.append(routes);
+ dot.closeTooltip();
+ L.popup({offset:[0,-6],maxWidth:235,className:'station-popup',autoPanPadding:[16,16]})
+  .setLatLng(dot.getLatLng()).setContent(card).openOn(map);
+}
+function selectMapPoint(event){
+ // Compare distances in screen pixels so a tap near adjacent dots picks the closest one.
+ const point=event.layerPoint;
+ const limit=event.originalEvent?.pointerType==='touch'||event.originalEvent?.sourceCapabilities?.firesTouchEvents?16:10;
+ let station=null,community=null,stationDistance=limit,homeDistance=8;
+ if(map.hasLayer(metroLayer)){
+  for(const dot of stationDots){
+   const d=point.distanceTo(map.latLngToLayerPoint(dot.getLatLng()));
+   if(d<=stationDistance){stationDistance=d;station=dot;}
+  }
+ }
+ for(const c of visibleCommunities){
+  const d=point.distanceTo(map.latLngToLayerPoint([c.wgs[1],c.wgs[0]]));
+  if(d<=homeDistance){homeDistance=d;community=c;}
+ }
+ if(station&&(!community||stationDistance<=homeDistance)){
+  openStation(station);
+ }else if(community){
+  map.closePopup();showMapCommunity(community);
+ }
+}
 function initMap(){
  if(map)return;if(!window.L){$('map-note').textContent='地图暂时无法加载，请使用下方小区清单。';return;}
  map=L.map('map',{scrollWheelZoom:false,preferCanvas:true}).setView(DATA.destination.wgs.slice().reverse(),11);communityRenderer=L.canvas({padding:.3});
 
+ map.on('click',selectMapPoint);
  metroLayer=L.layerGroup().addTo(map);markerLayer=L.layerGroup().addTo(map);
  L.circleMarker(DATA.destination.wgs.slice().reverse(),{radius:10,color:'#b34f32',weight:3,fillColor:'#fff',fillOpacity:1}).addTo(map).bindTooltip('西二旗 · 通勤目的地',{permanent:true,direction:'top'});updateMap(false);
  // Start in the northern area around the confirmed homes; full-network fit remains available.
  const north=DATA.communities.filter(c=>c.gcj[1]>=40).map(c=>c.wgs.slice().reverse());map.fitBounds(north,{padding:[25,25],maxZoom:12});
 }
 function drawMetro(){
- if(!map||!metro)return;metroLayer.clearLayers();
+ if(!map||!metro)return;metroLayer.clearLayers();stationDots.length=0;
  for(const line of metro.lines){for(const segment of line.segments||[]){L.polyline(segment.coordinates.map(p=>[p[1],p[0]]),{color:line.color,weight:3,opacity:.73}).addTo(metroLayer).bindTooltip(line.name);}}
- for(const st of metro.stations){L.circleMarker([st.location[1],st.location[0]],{radius:3.5,color:'#42545a',weight:1,fillColor:'#fff',fillOpacity:.95}).addTo(metroLayer).bindTooltip(`${st.name} · ${st.lines.join(' / ')}`);}
+ for(const st of metro.stations){
+  const dot=L.circleMarker([st.location[1],st.location[0]],{renderer:communityRenderer,radius:3.5,color:'#42545a',weight:1,fillColor:'#fff',fillOpacity:.95})
+   .addTo(metroLayer).bindTooltip(`${st.name} · ${st.lines.join(' / ')}`);
+  dot.station=st;
+  stationDots.push(dot);
+ }
  $('line-key').replaceChildren(...metro.lines.map(l=>{const n=el('span',l.name);n.style.borderLeft=`5px solid ${l.color}`;return n;}));$('metro-date').textContent=`网络资料核对：${metro.checkedOn} · ${metro.lines.length}组线路 · ${metro.stations.length}个站点。全网仅作方位参照；通勤以各小区对应站点的记录为准。`;
 }
 function updateMap(fit){
- if(!map)return;markerLayer.clearLayers();const items=mapCommunities();const bounds=[];
+ if(!map)return;markerLayer.clearLayers();const items=mapCommunities();visibleCommunities=items;const bounds=[];
  for(const c of items){
   const ll=c.wgs.slice().reverse();
   bounds.push(ll);
   L.circleMarker(ll,{renderer:communityRenderer,radius:7,color:'#087568',weight:2,fillColor:'#087568',fillOpacity:0.95})
-   .addTo(markerLayer).bindTooltip(c.name).on('click',()=>showMapCommunity(c));
+   .addTo(markerLayer).bindTooltip(c.name);
  }
+ for(const dot of stationDots)dot.bringToFront();
  $('map-count').textContent=`地图 · ${fmt(items.length)}个符合筛选的小区`;
  if(fit&&bounds.length){bounds.push(DATA.destination.wgs.slice().reverse());map.fitBounds(bounds,{padding:[30,30],maxZoom:15});}
 }
@@ -102,7 +147,7 @@ async function loadMapData(){
 }
 $('map-toggle').onclick=()=>{const open=$('map-panel').hidden;$('map-panel').hidden=!open;$('map-toggle').setAttribute('aria-expanded',String(open));$('map-toggle').textContent=open?'收起地图':'查看地图';if(open){initMap();map?.invalidateSize();updateMap(true);}};
 $('fit-map').onclick=()=>updateMap(true);
-$('metro-visible').onchange=()=>{if(!map)return;$('metro-visible').checked?metroLayer.addTo(map):metroLayer.remove();};
+$('metro-visible').onchange=()=>{if(!map)return;map.closePopup();$('metro-visible').checked?metroLayer.addTo(map):metroLayer.remove();};
 for(const id of ['walk','bedrooms','budget','district'])$(id).addEventListener('change',()=>{state.page=0;state.selected='';render(true);});
 PF.subscribe(()=>{render();if(dialog.open)showGallery();});$('plan-favorites').onclick=()=>{state.planFavoritesOnly=!state.planFavoritesOnly;state.page=0;state.selected='';render();};
 $('reset').onclick=reset;$('empty-reset').onclick=reset;$('favorites').onclick=()=>{state.favoritesOnly=!state.favoritesOnly;state.page=0;state.selected='';render();};$('previous').onclick=()=>{state.page--;render();$('results').scrollIntoView({behavior:'smooth'});};$('next').onclick=()=>{state.page++;render();$('results').scrollIntoView({behavior:'smooth'});};

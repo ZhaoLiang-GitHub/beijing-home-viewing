@@ -16,3 +16,10 @@
 @media(max-width:700px){.inventory-summary{align-items:flex-start;gap:6px;flex-direction:column}.toolbar .filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.toolbar #reset{grid-column:1/-1;justify-self:end;padding:2px 0}.map-head{flex-direction:row;align-items:center;padding:11px 14px}.map-actions{gap:8px}.map-actions label{font-size:13px}#map{height:430px}.filter-actions #map-toggle{margin-left:0}.result-head>div{flex-wrap:wrap}.inventory-summary h2{font-size:21px}header{align-items:flex-start;flex-wrap:wrap}.download-links{gap:6px}}
 .tag.ref-tag{color:#863b0b;background:#fff1db}
 .project-note{font-size:15px;color:var(--muted);margin:0 0 14px}
+
+.station-popup .leaflet-popup-content{margin:14px 28px 14px 16px;min-width:116px}
+.station-popup .leaflet-popup-content-wrapper{border-radius:12px}
+.station-info strong{display:block;font:650 17px/1.4 system-ui;color:var(--ink)}
+.station-lines{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
+.station-lines span{display:flex;align-items:center;gap:6px;font:500 14px/1.45 system-ui;color:var(--ink);white-space:nowrap}
+.station-lines span::before{content:"";width:12px;height:5px;border-radius:3px;background:var(--route-color)}

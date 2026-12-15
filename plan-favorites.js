@@ -5,7 +5,28 @@
  const has=(h,path)=>plans.has(key(h,path)),hasHouse=h=>h.plans.some(path=>has(h,path));
  function notify(){listeners.forEach(fn=>fn());updateNote();}
  function accept(data){plans=new Set(data.planKeys);communities=new Set(data.communityIds);loaded=true;error='';}
- function updateNote(){let note=document.getElementById('plan-storage-note');if(!note){note=document.createElement('p');note.id='plan-storage-note';document.querySelector('header').after(note);}note.replaceChildren();note.setAttribute('aria-live','polite');note.append(document.createTextNode(error||(!loaded?'正在读取站点收藏…':pending?'正在保存到站点…':canEdit?'收藏统一保存在站点。':'站点收藏 · 只读展示。')));if(!canEdit){const a=document.createElement('a');a.href=source.editableOrigin?'/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname):source.site+'/favorites.html';a.target='_top';a.textContent=source.editableOrigin?' 使用站点所有者账号登录管理':' 前往站点管理收藏';note.append(a);}}
+ function updateNote(){
+  let note=document.getElementById('plan-storage-note');
+  if(!source.editableOrigin){
+   note?.remove();
+   return;
+  }
+  if(!note){
+   note=document.createElement('p');
+   note.id='plan-storage-note';
+   document.querySelector('header').after(note);
+  }
+  note.hidden=false;
+  note.setAttribute('aria-live','polite');
+  note.textContent=error||(!loaded?'正在读取站点收藏…':pending?'正在保存到站点…':canEdit?'收藏统一保存在站点。':'站点收藏 · 只读展示。');
+  if(source.editableOrigin&&!canEdit){
+   const a=document.createElement('a');
+   a.href='/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname);
+   a.target='_top';
+   a.textContent=' 使用站点所有者账号登录管理';
+   note.append(a);
+  }
+ }
  async function read(){const r=await fetch(source.base+'/api/favorites',{cache:'no-store',credentials:source.editableOrigin?'same-origin':'omit'});if(!r.ok)throw Error('收藏同步失败，请刷新重试');accept(await r.json());}
  async function write(operations){const r=await fetch(source.base+'/api/favorites',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({operations})});if(!r.ok)throw Error('收藏未保存，请检查登录后重试');accept(await r.json());}
  function set(kind,itemKey,selected){if(!canEdit||pending)return Promise.resolve();pending=true;notify();chain=chain.catch(()=>{}).then(async()=>{try{await write([{kind,key:itemKey,selected}]);}catch(e){error=e.message;}finally{pending=false;notify();}});return chain;}
