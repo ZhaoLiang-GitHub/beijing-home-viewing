@@ -34,7 +34,7 @@ function listing(h,c){
 const stationName=name=>name.endsWith('站')?name:name+'站';
 function community(c){
  const card=el('article',undefined,'community');card.id='community-'+c.id.replace(/[^a-zA-Z0-9]/g,'');
- const head=el('div',undefined,'community-head'),heading=el('div');heading.append(el('h4',c.name),el('div',`${c.district} · ${stationName(c.station)}`,'community-sub'));
+ const head=el('div',undefined,'community-head'),heading=el('div');heading.append(el('h4',c.name),el('div',`${c.district} · 最近地铁站：${stationName(c.station)}`,'community-sub'));
  head.append(heading,PF.viewedControl(c));
  const meta=el('div',undefined,'community-meta');meta.append(el('span',`${c.reference?c.walkLabel:'入口步行'} ${fmt(c.walk)}米`,'tag'),el('span',c.reference?'房源待核':`已核符合 ${c.confirmedCount}套`,c.reference?'tag ref-tag':'tag neutral'));if(c.metroMinutes)meta.append(el('span',`地铁到西二旗约${c.metroMinutes}分`,'tag neutral'));
 
@@ -63,24 +63,10 @@ $('close-photo').onclick=()=>dialog.close();dialog.addEventListener('close',()=>
 $('previous-photo').onclick=()=>{if(gallery.index>0){gallery.index--;showGallery();}};$('next-photo').onclick=()=>{if(gallery.index<gallery.house.plans.length-1){gallery.index++;showGallery();}};
 document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowLeft')$('previous-photo').click();if(e.key==='ArrowRight')$('next-photo').click();});
 function showCommunity(c){state.selected=c.id;state.page=0;render();$('results').scrollIntoView({behavior:'smooth',block:'start'});}
-function showMapCommunity(c){
- const group=filtered(true).find(item=>item.id===c.id);
- if(!group)return;
- // Keep the marker in view while loading its listings below the map.
- state.selected=group.id;state.page=0;render();
- const card=el('div',undefined,'map-popup community-info');
- const station=el('p','最近地铁站');
- station.append(el('strong',stationName(group.station)));
- const go=el('button',group.reference?'查看参考户型':'查看房源');
- go.type='button';
- go.onclick=()=>$('results').scrollIntoView({behavior:'smooth',block:'start'});
- card.append(el('h4',group.name),station,go);
- L.popup({offset:[0,-8],maxWidth:240,className:'community-popup',autoPanPadding:[16,16]})
-  .setLatLng(c.wgs.slice().reverse()).setContent(card).openOn(map);
-}
+function showMapCommunity(c){const h=filtered(true).find(h=>h.id===c.id);showCommunity(h||c);}
 let coverage=null,metro=null,metroLayer,communityRenderer,coveragePage=0;
 function coveragePopup(c){
- const p=el('div',undefined,'map-popup');p.append(el('h4',c.name),el('p',`${c.district} · ${stationName(c.station)}`),el('p',c.walk?`保存路线 ${fmt(c.walk)}米 · ${c.origin}`:`${c.origin} · 路线待核`),el('p',c.statusLabel));
+ const p=el('div',undefined,'map-popup');p.append(el('h4',c.name),el('p',`${c.district} · 最近地铁站：${stationName(c.station)}`),el('p',c.walk?`保存路线 ${fmt(c.walk)}米 · ${c.origin}`:`${c.origin} · 路线待核`),el('p',c.statusLabel));
  const h=filtered(true).find(h=>h.id===c.id);
  if(h){p.append(el('p',`${h.houses.length}套符合筛选 · 最低${fmt(Math.min(...h.houses.map(x=>x.price)))}万元`));const go=el('button','查看价格与户型图');go.onclick=()=>showCommunity(h);p.append(go);}else p.append(el('p','不在当前筛选结果中。'));
  return p;
@@ -127,7 +113,7 @@ function selectMapPoint(event){
  if(station&&(!community||stationDistance<=homeDistance)){
   openStation(station);
  }else if(community){
-  showMapCommunity(community);
+  map.closePopup();showMapCommunity(community);
  }
 }
 function initMap(){
@@ -152,9 +138,7 @@ function drawMetro(){
  $('line-key').replaceChildren(...metro.lines.map(l=>{const n=el('span',l.name);n.style.borderLeft=`5px solid ${l.color}`;return n;}));$('metro-date').textContent=`网络资料核对：${metro.checkedOn} · ${metro.lines.length}组线路 · ${metro.stations.length}个站点。全网仅作方位参照；通勤以各小区对应站点的记录为准。`;
 }
 function updateMap(fit){
- if(!map)return;
- if(!state.selected)map.closePopup();
- markerLayer.clearLayers();const items=mapCommunities();visibleCommunities=items;const bounds=[];
+ if(!map)return;markerLayer.clearLayers();const items=mapCommunities();visibleCommunities=items;const bounds=[];
  for(const c of items){
   const ll=c.wgs.slice().reverse();
   bounds.push(ll);
