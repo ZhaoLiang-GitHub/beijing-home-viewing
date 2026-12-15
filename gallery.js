@@ -197,8 +197,18 @@
  };
  PF.subscribe(()=>render());render(true);
  const pair=$('pair'),pairButton=$('pair-button'),body=$('pair-body');
- let invitation=/^#join=([a-f0-9]{64})$/.exec(location.hash)?.[1];
- if(invitation)history.replaceState(null,'',location.pathname+location.search);
+ let invitation=null;
+ // Old #share bookmarks and login returns always lead to the list.
+ // Handle invitation links even if the same page is already open.
+ function handlePairLink(){
+  const key=/^#join=([a-f0-9]{64})$/.exec(location.hash)?.[1];
+  if(!key&&location.hash!=='#share')return;
+  history.replaceState(history.state,'',location.pathname+location.search);
+  if(key&&source.editableOrigin&&!PF.canEdit()){
+   invitation=key;
+   openPair();
+  }
+ }
  const ownerOrigin=source.editableOrigin;
  async function sharing(action,key){
   const response=await fetch('/api/sharing',{method:action?'POST':'GET',credentials:'same-origin',cache:'no-store',
@@ -244,7 +254,7 @@
     catch{$('pair-error').textContent='请复制上方已选中的链接。';}
    });
   }else{
-   pairText('对方无需账号。用常用浏览器打开链接并确认后，双方都能添加或取消收藏、标记看过和看完小区。可随时解除。');
+   pairText('对方用常用浏览器打开链接并确认即可加入，无需账号。两人共用收藏和看房进度，你可以随时解除共看。');
    if(info.state==='pending')pairText('已生成邀请。重新生成会让上一条链接失效。');
    pairAction(info.state==='pending'?'重新生成邀请':'生成邀请链接',async()=>describePair(await sharing('invite')));
   }
@@ -254,7 +264,7 @@
   if(!pair.open)pair.showModal();
   body.replaceChildren();$('pair-error').textContent='';
   if(invitation&&!PF.isOwner()){
-   pairText('是否加入两人共看？加入后你们共用一份户型收藏和看房进度，双方都可以修改。请使用自己的常用浏览器。');
+   pairText('是否加入两人共看？你们将共用一份收藏和看房进度。双方都可以修改，同时操作时优先保留收藏。');
    pairText('授权仅限当前浏览器，有效期 180 天。清除浏览器数据后需要重新邀请。');
    pairAction('确认加入',async()=>{
     await sharing('accept',invitation);
@@ -269,7 +279,7 @@
    pairText('你已加入共看。收藏和看房进度由两人共享，切换设备请让站点所有者重新邀请。');
   }else{
    pairText('站点所有者登录后可生成邀请。共看人请直接打开对方发来的邀请链接。');
-   const a=node('a','','所有者登录');a.href='/signin-with-chatgpt?return_to=%2Fgallery.html%23share';a.target='_top';body.append(a);
+   const a=node('a','','所有者登录');a.href='/signin-with-chatgpt?return_to=%2Fgallery';a.target='_top';body.append(a);
   }
  }
  $('close-pair').onclick=()=>pair.close();
@@ -277,6 +287,7 @@
  pairButton.hidden=!ownerOrigin;
  pairButton.onclick=openPair;
  if(PF.canEdit()&&!PF.isOwner())pairButton.textContent='共看中';
- if(ownerOrigin&&(invitation||location.hash==='#share'))openPair();
+ window.addEventListener('hashchange',handlePairLink);
+ handlePairLink();
 
 })().catch(error=>window.HousingSource.showError(error));

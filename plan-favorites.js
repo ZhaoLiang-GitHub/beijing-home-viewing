@@ -23,7 +23,7 @@
  });
  function notify(){listeners.forEach(fn=>fn());updateNote();}
  const changes=typeof BroadcastChannel==='function'?new BroadcastChannel('housing-changes'):null;
- let owner=false;
+ let owner=false,keptFavorite=false;
  async function refreshAccess(){
   if(!source.editableOrigin)return;
   const response=await fetch('/api/session',{cache:'no-store',credentials:'same-origin'});
@@ -87,7 +87,7 @@
   }
   note.hidden=false;
   note.setAttribute('aria-live','polite');
-  note.textContent=error||(!loaded?'正在读取站点收藏…':pending?'正在保存到站点…':canEdit?(owner?'收藏和看房进度已同步。':'两人共看 · 收藏和进度已同步。'):'站点收藏 · 只读展示。');
+  note.textContent=error||(!loaded?'正在读取站点收藏…':pending?'正在保存到站点…':keptFavorite?'同时有人收藏了这张户型图，已保留收藏。':canEdit?(owner?'收藏和看房进度已同步。':'两人共看 · 收藏和进度已同步。'):'站点收藏 · 只读展示。');
   if(source.editableOrigin&&!canEdit){
    const a=document.createElement('a');
    a.href='/signin-with-chatgpt?return_to='+encodeURIComponent(location.pathname);
@@ -97,7 +97,21 @@
   }
  }
  async function read(){const token=++revision;const r=await fetch(source.base+'/api/favorites',{cache:'no-store',credentials:source.editableOrigin?'same-origin':'omit'});if(!r.ok)throw Error('收藏同步失败，请刷新重试');const data=await r.json();if(token===revision&&!pending){accept(data);error='';}}
- async function write(operations){const r=await fetch(source.base+'/api/favorites',{method:'POST',keepalive:operations.length<50,credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({operations})});if(!r.ok){if(r.status===403)canEdit=false;throw Error('更改未保存，请检查共看权限或登录后重试');}accept(await r.json());changes?.postMessage('changed');}
+ async function write(operations){
+  // An undo queued behind our own add uses the version returned by that add.
+  const batch=operations.map(op=>op.kind==='plan'&&!op.selected&&op.ifVersion===undefined
+   ?{...op,ifVersion:saved.planVersions?.[op.key]||''}:op);
+  const r=await fetch(source.base+'/api/favorites',{method:'POST',keepalive:operations.length<50,
+   credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({operations:batch})});
+  if(!r.ok){
+   if(r.status===403)canEdit=false;
+   if(r.status===409)throw Error('请刷新页面后再取消收藏。');
+   throw Error('更改未保存，请检查共看权限或登录后重试');
+  }
+  const data=await r.json();
+  keptFavorite=batch.some(op=>op.kind==='plan'&&!op.selected&&data.planKeys.includes(op.key));
+  accept(data);changes?.postMessage('changed');
+ }
  // Optimistic state keeps rapid marking responsive. Server writes stay ordered.
  function enqueue(ops){
   if(!canEdit||!ops.length)return Promise.resolve();
@@ -109,7 +123,15 @@
   });
   return chain;
  }
- function set(kind,itemKey,selected){return enqueue([{kind,key:itemKey,selected}]);}
+ function set(kind,itemKey,selected){
+  const op={kind,key:itemKey,selected};
+  // Pin a removal to the version visible when clicked, not a newer read
+  // that might arrive while another change is being saved.
+  if(kind==='plan'&&!selected&&!queue.some(batch=>batch.some(x=>x.kind==='plan'&&x.key===itemKey&&x.selected))){
+   op.ifVersion=saved.planVersions?.[itemKey]||'';
+  }
+  return enqueue([op]);
+ }
  function bindState(button,kind,itemKey,label){const selected=(kind==='plan'?plans:communities).has(itemKey);button.type='button';button.classList.add('plan-favorite');button.dataset.planFavorite=itemKey;button.textContent=(selected?'已收藏':'收藏')+label;button.setAttribute('aria-pressed',String(selected));button.disabled=!canEdit||pending;button.title=canEdit?'统一保存至站点':'收藏由站点所有者统一管理';button.onclick=()=>{const focus=document.activeElement===button;return set(kind,itemKey,!selected).finally(()=>{if(focus&&!button.isConnected)[...document.querySelectorAll('[data-plan-favorite]')].find(b=>b.dataset.planFavorite===itemKey)?.focus({preventScroll:true});});};return button;}
  // Drain outstanding changes before following another page in this tab.
  document.addEventListener?.('click',event=>{
