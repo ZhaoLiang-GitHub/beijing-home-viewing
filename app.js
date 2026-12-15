@@ -34,7 +34,7 @@ function listing(h,c){
 function community(c){
  const card=el('article',undefined,'community');card.id='community-'+c.id.replace(/[^a-zA-Z0-9]/g,'');
  const head=el('div',undefined,'community-head'),heading=el('div');heading.append(el('h4',c.name),el('div',`${c.district} · ${c.station}站`,'community-sub'));
- const fav=PF.bindCommunity(el('button',undefined,'favorite'),c);head.append(heading,fav);
+ head.append(heading);
  const meta=el('div',undefined,'community-meta');meta.append(el('span',`${c.reference?c.walkLabel:'入口步行'} ${fmt(c.walk)}米`,'tag'),el('span',c.reference?'房源待核':`已核符合 ${c.confirmedCount}套`,c.reference?'tag ref-tag':'tag neutral'));if(c.metroMinutes)meta.append(el('span',`地铁到西二旗约${c.metroMinutes}分`,'tag neutral'));
 
  card.append(head,meta);if(c.reference)card.append(el('p',c.info,'project-note'));const show=c.reference||expanded.has(c.id)?c.houses:c.houses.slice(0,2);show.forEach(h=>card.append(listing(h,c)));
