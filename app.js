@@ -34,7 +34,7 @@ function listing(h,c){
 function community(c){
  const card=el('article',undefined,'community');card.id='community-'+c.id.replace(/[^a-zA-Z0-9]/g,'');
  const head=el('div',undefined,'community-head'),heading=el('div');heading.append(el('h4',c.name),el('div',`${c.district} · ${c.station}站`,'community-sub'));
- head.append(heading);
+ head.append(heading,PF.viewedControl(c));
  const meta=el('div',undefined,'community-meta');meta.append(el('span',`${c.reference?c.walkLabel:'入口步行'} ${fmt(c.walk)}米`,'tag'),el('span',c.reference?'房源待核':`已核符合 ${c.confirmedCount}套`,c.reference?'tag ref-tag':'tag neutral'));if(c.metroMinutes)meta.append(el('span',`地铁到西二旗约${c.metroMinutes}分`,'tag neutral'));
 
  card.append(head,meta);if(c.reference)card.append(el('p',c.info,'project-note'));const show=c.reference||expanded.has(c.id)?c.houses:c.houses.slice(0,2);show.forEach(h=>card.append(listing(h,c)));
@@ -133,8 +133,9 @@ function updateMap(fit){
  for(const c of items){
   const ll=c.wgs.slice().reverse();
   bounds.push(ll);
-  L.circleMarker(ll,{renderer:communityRenderer,radius:7,color:'#087568',weight:2,fillColor:'#087568',fillOpacity:0.95})
-   .addTo(markerLayer).bindTooltip(c.name);
+  const seen=PF.isViewed(c.id);
+  L.circleMarker(ll,{renderer:communityRenderer,radius:7,color:seen?'#5caa83':'#087568',weight:2,fillColor:seen?'#b6eac8':'#087568',fillOpacity:0.95})
+   .addTo(markerLayer).bindTooltip(seen?c.name+' · 已看完':c.name);
  }
  for(const dot of stationDots)dot.bringToFront();
  $('map-count').textContent=`地图 · ${fmt(items.length)}个符合筛选的小区`;

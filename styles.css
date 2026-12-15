@@ -23,3 +23,10 @@
 .station-lines{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:8px}
 .station-lines span{display:flex;align-items:center;gap:6px;font:500 14px/1.45 system-ui;color:var(--ink);white-space:nowrap}
 .station-lines span::before{content:"";width:12px;height:5px;border-radius:3px;background:var(--route-color)}
+
+.viewed-control{display:inline-flex;align-items:center;justify-content:center;flex:none;gap:6px;min-height:40px;border-radius:9px;font:550 14px/1.35 system-ui;padding:9px 12px;color:#00645e;background:#fff;border:1px solid #7eafa6;white-space:nowrap}
+.viewed-control.is-viewed{background:#daf5e3;color:#235c40;border-color:#8cc6a5}
+.viewed-control.is-viewed::before{content:'✓';font-weight:700}
+button.viewed-control:hover{border-color:#166c57;background:#edf8f1}
+.rank-card .viewed-control{margin-top:10px}
+.community-head{flex-wrap:wrap;align-items:center}

@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),assert=require('node:assert/strict');
 const path=require('path'),root=path.resolve(__dirname,'..');
-const context={window:{}};vm.createContext(context);
+const context={window:{HousingSource:{}}};vm.createContext(context);
 vm.runInContext(fs.readFileSync(path.join(root,'ranking.js'),'utf8').replace(/^\(async\(\)=>\{\n/,'').split('const DATA=')[0],context);
 const Q=context.window.HousingQuality;
 const base={id:'test',plans:['assets/p.jpg'],review:'',scores:{price:50,location:60,area:100},price:300};
