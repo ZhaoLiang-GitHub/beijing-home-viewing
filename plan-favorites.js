@@ -49,16 +49,24 @@
  function updateFilter(button,data,active){const count=data.communities.reduce((sum,c)=>sum+c.houses.reduce((n,h)=>n+h.plans.filter(path=>has(h,path)).length,0),0);button.textContent=`只看收藏户型（${count}）`;button.setAttribute('aria-pressed',String(active));updateNote();}
  function viewedControl(c){
   const done=viewed.has(c.id);
-  if(!canEdit&&!done)return document.createDocumentFragment();
-  const control=document.createElement(canEdit?'button':'span');
+  const preview=location.hostname==='127.0.0.1';
+  const display=!source.editableOrigin&&!preview;
+  const control=document.createElement('button');
   control.className='viewed-control'+(done?' is-viewed':'');
   control.textContent=done?(canEdit?'已看完 · 撤销':'已看完'):'看完该小区';
+  control.type='button';
+  control.dataset.viewedId=c.id;
+  control.setAttribute('aria-pressed',String(done));
+  control.disabled=pending||display||(!canEdit&&done);
   if(canEdit){
-   control.type='button';
-   control.dataset.viewedId=c.id;
-   control.setAttribute('aria-pressed',String(done));
-   control.disabled=pending;
    control.onclick=()=>set('viewed',c.id,!done);
+  }else if(!control.disabled){
+   const target='/?community='+encodeURIComponent(c.id);
+   control.title=preview?'在主站打开该小区':'登录站点所有者账号后标记';
+   control.onclick=()=>{
+    const path=preview?target:'/signin-with-chatgpt?return_to='+encodeURIComponent(target);
+    window.open(source.site+path,'_top');
+   };
   }
   return control;
  }

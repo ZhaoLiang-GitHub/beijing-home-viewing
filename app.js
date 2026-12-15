@@ -8,7 +8,7 @@ const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefine
 const PF=window.PlanFavorites;
 const state={page:0,selected:'',favoritesOnly:false,planFavoritesOnly:false};const PAGE_SIZE=12;let map,markerLayer,currentGroups=[];
 
-const expanded=new Set();const dialog=$('photo-dialog');let gallery={house:null,index:0};
+const dialog=$('photo-dialog');let gallery={house:null,index:0};
 const fmt=n=>Number(n).toLocaleString('zh-CN',{maximumFractionDigits:2});
 const layoutKind=h=>h.reference?h.kind:Number(h.scores?.layout)===90?'study':Number(h.scores?.layout)===100?'three':'two';
 function filtered(ignoreSelection=false){
@@ -37,12 +37,20 @@ function community(c){
  head.append(heading,PF.viewedControl(c));
  const meta=el('div',undefined,'community-meta');meta.append(el('span',`${c.reference?c.walkLabel:'入口步行'} ${fmt(c.walk)}米`,'tag'),el('span',c.reference?'房源待核':`已核符合 ${c.confirmedCount}套`,c.reference?'tag ref-tag':'tag neutral'));if(c.metroMinutes)meta.append(el('span',`地铁到西二旗约${c.metroMinutes}分`,'tag neutral'));
 
- card.append(head,meta);if(c.reference)card.append(el('p',c.info,'project-note'));const show=c.reference||expanded.has(c.id)?c.houses:c.houses.slice(0,2);show.forEach(h=>card.append(listing(h,c)));
- if(!c.reference&&c.houses.length>2){const more=el('button',expanded.has(c.id)?'收起房源':`查看本小区全部${c.houses.length}套`,'show-more');more.onclick=()=>{expanded.has(c.id)?expanded.delete(c.id):expanded.add(c.id);render();};card.append(more);}return card;
+ card.append(head,meta);if(c.reference)card.append(el('p',c.info,'project-note'));
+ const grid=el('div',undefined,'listing-grid');
+ for(const h of c.houses)grid.append(listing(h,c));
+ card.append(grid);
+ if(c.houses.length>2){
+  const actions=el('div',undefined,'listing-actions');
+  actions.append(PF.viewedControl(c));
+  card.append(actions);
+ }
+ return card;
 }
 function render(fitMap=false){
  currentGroups=filtered();state.page=Math.max(0,Math.min(state.page,Math.ceil(currentGroups.length/PAGE_SIZE)-1));const houses=currentGroups.reduce((s,c)=>s+c.houses.length,0);$('result-count').textContent=currentGroups[0]?.reference&&state.selected?`${currentGroups[0].name} · ${houses}张参考图`:`${currentGroups.length}个小区 · ${houses}套房源`;$('clear-selection').hidden=!state.selected;const all=filtered(true);$('community-total').textContent=all.length;$('house-total').textContent=all.filter(c=>!c.reference).reduce((n,c)=>n+c.houses.length,0);$('plan-total').textContent=all.reduce((n,c)=>n+c.houses.reduce((v,h)=>v+h.plans.length,0),0);
- $('results').hidden=!state.selected;$('community-list').replaceChildren(...currentGroups.slice(state.page*PAGE_SIZE,(state.page+1)*PAGE_SIZE).map(community));$('empty').hidden=!!currentGroups.length;$('previous').disabled=state.page===0;$('next').disabled=(state.page+1)*PAGE_SIZE>=currentGroups.length;$('page-info').textContent=currentGroups.length?`第${state.page+1} / ${Math.ceil(currentGroups.length/PAGE_SIZE)}页`:'';
+ $('results').hidden=!state.selected;$('community-list').replaceChildren(...(state.selected?currentGroups.map(community):[]));$('empty').hidden=!!currentGroups.length;$('previous').disabled=state.page===0;$('next').disabled=(state.page+1)*PAGE_SIZE>=currentGroups.length;$('page-info').textContent=currentGroups.length?`第${state.page+1} / ${Math.ceil(currentGroups.length/PAGE_SIZE)}页`:'';
  const selected=state.selected&&coverage?.items.find(c=>c.id===state.selected);
  if(selected&&!DATA.communities.some(c=>c.id===selected.id)){const detail=coveragePopup(selected);detail.className='community';$('community-list').replaceChildren(detail);$('result-count').textContent=selected.name+' · 排查资料';$('empty').hidden=true;}
  $('favorites').setAttribute('aria-pressed',String(state.favoritesOnly));PF.updateFilter($('plan-favorites'),DATA,state.planFavoritesOnly);if(map&&!$('map-panel').hidden)updateMap(fitMap);
@@ -167,5 +175,11 @@ function focusProject(){
 initMap();loadMapData();
 window.addEventListener('hashchange',focusProject);
 focusProject();
+const requestedId=new URLSearchParams(location.search).get('community');
+const requested=DATA.communities.find(c=>c.id===requestedId);
+if(requested){
+ map?.setView(requested.wgs.slice().reverse(),14,{animate:false});
+ showCommunity(requested);
+}
 
 })().catch(error=>window.HousingSource.showError(error));
